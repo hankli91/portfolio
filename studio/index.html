@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>光合瑜珈 Lumen Yoga｜台中西區小班制瑜珈教室</title>
+<meta name="description" content="光合瑜珈是位於台中西區的小班制瑜珈教室，提供哈達、流動、陰瑜珈與孕婦瑜珈課程，首堂體驗 NT$350，線上即可預約。">
+<meta property="og:title" content="光合瑜珈 Lumen Yoga">
+<meta property="og:description" content="小班制瑜珈教室，首堂體驗 NT$350，線上預約。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=1200&q=70">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#top">光合<span>Lumen Yoga</span></a>
+  <button class="burger" aria-label="開啟選單" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <nav id="menu">
+    <a href="#classes">課程</a>
+    <a href="#schedule">課表</a>
+    <a href="#pricing">方案</a>
+    <a href="#teachers">師資</a>
+    <a href="#faq">常見問題</a>
+    <a class="btn btn-sm" href="#booking">預約體驗</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">台中西區・小班制 8 人</p>
+      <h1>給身體一點光，<br>讓呼吸慢下來。</h1>
+      <p>下班後的 60 分鐘，留給自己。從零基礎到進階，老師會依你的狀況調整每一個動作。</p>
+      <div class="hero-cta">
+        <a class="btn" href="#booking">首堂體驗 NT$350</a>
+        <a class="btn btn-ghost" href="#schedule">看本週課表</a>
+      </div>
+    </div>
+    <div class="hero-img" role="img" aria-label="學員在明亮教室練習瑜珈"></div>
+  </section>
+
+  <section id="classes" class="section">
+    <h2>課程介紹</h2>
+    <div class="cards">
+      <article class="card"><div class="card-img" style="--img:url('https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?w=600&q=70')"></div><h3>哈達瑜珈</h3><p>適合初學者。認識基本體位與呼吸，建立穩定的練習習慣。</p><span class="tag">初階</span></article>
+      <article class="card"><div class="card-img" style="--img:url('https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?w=600&q=70')"></div><h3>流動瑜珈</h3><p>動作隨呼吸串連，提升肌力與心肺，流一身汗的爽快感。</p><span class="tag">中階</span></article>
+      <article class="card"><div class="card-img" style="--img:url('https://images.unsplash.com/photo-1588286840104-8957b019727f?w=600&q=70')"></div><h3>陰瑜珈</h3><p>長時間停留伸展，放鬆筋膜與神經系統，改善睡眠品質。</p><span class="tag">全程度</span></article>
+      <article class="card"><div class="card-img" style="--img:url('https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=70')"></div><h3>孕婦瑜珈</h3><p>由合格產前瑜珈老師帶領，緩解腰痠與水腫，為生產做準備。</p><span class="tag">需預約</span></article>
+    </div>
+  </section>
+
+  <section id="schedule" class="section alt">
+    <h2>本週課表</h2>
+    <div class="tabs" role="tablist">
+      <button role="tab" class="tab active" data-day="weekday" aria-selected="true">平日</button>
+      <button role="tab" class="tab" data-day="weekend" aria-selected="false">週末</button>
+    </div>
+    <div class="table-wrap">
+      <table class="schedule" data-panel="weekday">
+        <thead><tr><th>時間</th><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th></tr></thead>
+        <tbody>
+          <tr><td>07:00</td><td>哈達</td><td>—</td><td>哈達</td><td>—</td><td>流動</td></tr>
+          <tr><td>12:15</td><td>陰瑜珈</td><td>流動</td><td>—</td><td>流動</td><td>—</td></tr>
+          <tr><td>19:00</td><td>流動</td><td>哈達</td><td>孕婦</td><td>哈達</td><td>陰瑜珈</td></tr>
+          <tr><td>20:30</td><td>陰瑜珈</td><td>陰瑜珈</td><td>流動</td><td>陰瑜珈</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <table class="schedule" data-panel="weekend" hidden>
+        <thead><tr><th>時間</th><th>六</th><th>日</th></tr></thead>
+        <tbody>
+          <tr><td>09:00</td><td>流動</td><td>哈達</td></tr>
+          <tr><td>10:30</td><td>孕婦</td><td>陰瑜珈</td></tr>
+          <tr><td>16:00</td><td>哈達</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="pricing" class="section">
+    <h2>上課方案</h2>
+    <div class="plans">
+      <div class="plan"><h3>首堂體驗</h3><p class="price">NT$350</p><ul><li>任選一堂課</li><li>提供瑜珈墊與毛巾</li><li>限首次來店</li></ul><a class="btn btn-ghost" href="#booking">預約</a></div>
+      <div class="plan featured"><span class="badge">最受歡迎</span><h3>10 堂卡</h3><p class="price">NT$4,200</p><ul><li>每堂 NT$420</li><li>效期 4 個月</li><li>可轉讓親友使用</li></ul><a class="btn" href="#booking">購買</a></div>
+      <div class="plan"><h3>月卡無限堂</h3><p class="price">NT$3,600</p><ul><li>30 天內不限次數</li><li>每天最多 2 堂</li><li>贈送體態評估一次</li></ul><a class="btn btn-ghost" href="#booking">購買</a></div>
+    </div>
+  </section>
+
+  <section id="teachers" class="section alt">
+    <h2>師資</h2>
+    <div class="teachers">
+      <div class="teacher"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=300&h=300&fit=crop&q=70" alt="Mia 老師" loading="lazy"><h3>Mia 老師</h3><p>RYT-500・教學 9 年<br>專長：流動、陰瑜珈</p></div>
+      <div class="teacher"><img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=300&h=300&fit=crop&q=70" alt="阿哲老師" loading="lazy"><h3>阿哲老師</h3><p>RYT-200・前物理治療師<br>專長：哈達、體態調整</p></div>
+      <div class="teacher"><img src="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=300&h=300&fit=crop&q=70" alt="Vivi 老師" loading="lazy"><h3>Vivi 老師</h3><p>產前瑜珈認證・兩寶媽<br>專長：孕婦、產後修復</p></div>
+    </div>
+  </section>
+
+  <section id="faq" class="section">
+    <h2>常見問題</h2>
+    <details><summary>完全沒運動習慣也可以上嗎？</summary><p>可以，建議從哈達或陰瑜珈開始。小班制老師能照顧到每位學員，會提供替代動作。</p></details>
+    <details><summary>需要自備什麼？</summary><p>穿著方便活動的衣服即可，教室提供瑜珈墊、磚、毛巾，也有淋浴間。</p></details>
+    <details><summary>可以臨時取消嗎？</summary><p>開課前 4 小時可免費取消；4 小時內取消或未到，會扣除一堂。</p></details>
+    <details><summary>有停車位嗎？</summary><p>附近有公有停車場（步行 2 分鐘），機車可停騎樓。</p></details>
+  </section>
+
+  <section id="booking" class="section alt">
+    <h2>預約體驗</h2>
+    <form class="booking" id="bookingForm" novalidate>
+      <label>姓名<input name="name" required autocomplete="name"></label>
+      <label>手機<input name="phone" type="tel" required pattern="09\d{8}" placeholder="0912345678" autocomplete="tel"></label>
+      <label>想上的課<select name="class" required><option value="">請選擇</option><option>哈達瑜珈</option><option>流動瑜珈</option><option>陰瑜珈</option><option>孕婦瑜珈</option></select></label>
+      <label>希望日期<input name="date" type="date" required></label>
+      <label class="full">備註（舊傷、懷孕週數等）<textarea name="note" rows="3"></textarea></label>
+      <button class="btn full" type="submit">送出預約</button>
+      <p class="form-msg full" role="status" aria-live="polite"></p>
+    </form>
+    <p class="demo-note">※ 此為示範作品，表單不會真的送出。實際案件可串接 Google 表單、Google Sheet 或 LINE 通知。</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div>
+    <p class="logo">光合<span>Lumen Yoga</span></p>
+    <p>台中市西區示範路 88 號 2F（虛構地址）<br>週一至週五 07:00–22:00・週末 09:00–18:00</p>
+  </div>
+  <div class="social">
+    <a href="#" aria-label="LINE 官方帳號">LINE</a>
+    <a href="#" aria-label="Instagram">Instagram</a>
+    <a href="tel:0400000000">04-0000-0000</a>
+  </div>
+  <p class="copy">© 2026 光合瑜珈（示範作品）</p>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

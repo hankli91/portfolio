@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>匯率自動記錄 + 到價通知｜Google Sheet 自動化示範</title>
+<meta name="description" content="每天自動抓取臺灣銀行牌告匯率寫入 Google Sheet，低於目標價自動寄信通知。Google Apps Script 與 Python 爬蟲雙版本示範。">
+<meta property="og:title" content="匯率自動記錄 + 到價通知（Google Sheet 自動化示範）">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#188038;--gl:#e6f4ea;--ink:#202124;--muted:#5f6368;--line:#dadce0;--bg:#f8f9fa;--blue:#1a73e8}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+.wrap{max-width:1040px;margin:auto;padding:0 5vw}
+header{background:#fff;border-bottom:1px solid var(--line);padding:3rem 0 2rem}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);margin:.3rem 0 .6rem;line-height:1.3}
+.eyebrow{color:var(--g);font-weight:700;margin:0}
+.lead{color:var(--muted);max-width:640px}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;list-style:none}
+.pills li{background:var(--gl);color:var(--g);border-radius:999px;padding:.15rem .8rem;font-size:.85rem}
+section{padding:2.5rem 0}
+h2{font-size:1.35rem;margin:0 0 1rem}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.2rem;counter-increment:s}
+.step::before{content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;margin-bottom:.4rem}
+.step p{margin:.2rem 0 0;color:var(--muted);font-size:.93rem}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sheet-bar{display:flex;align-items:center;gap:.6rem;padding:.6rem 1rem;border-bottom:1px solid var(--line);font-size:.9rem}
+.sheet-bar .icon{width:20px;height:26px;background:var(--g);border-radius:3px}
+.controls{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;padding:.8rem 1rem;background:#fafafa;border-bottom:1px solid var(--line);font-size:.9rem}
+.controls select,.controls input{font:inherit;padding:.3rem .5rem;border:1px solid var(--line);border-radius:6px;width:auto}
+.controls input{width:7rem}
+.grid{display:grid;grid-template-columns:1.1fr 1fr}
+.table-wrap{max-height:360px;overflow:auto;border-right:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.85rem;font-variant-numeric:tabular-nums}
+th,td{border:1px solid #e8eaed;padding:.3rem .6rem;text-align:right;white-space:nowrap}
+th{background:#f1f3f4;position:sticky;top:0;font-weight:500;color:var(--muted)}
+td:first-child,th:first-child{text-align:left}
+tr.hit td{background:#fce8e6}
+.chart{padding:1rem}
+.chart svg{width:100%;height:auto}
+.alert{margin:0 1rem 1rem;padding:.8rem 1rem;border-radius:8px;font-size:.9rem;background:var(--gl);color:var(--g)}
+.alert.on{background:#fce8e6;color:#c5221f}
+.note{font-size:.8rem;color:var(--muted);margin:.6rem 0 0}
+.code-tabs{display:flex;gap:.4rem;margin-bottom:-1px}
+.code-tabs button{font:inherit;border:1px solid var(--line);border-bottom:0;background:#eef0f2;padding:.4rem 1rem;border-radius:8px 8px 0 0;cursor:pointer}
+.code-tabs button.active{background:#1e1e1e;color:#fff;border-color:#1e1e1e}
+pre{margin:0;background:#1e1e1e;color:#d4d4d4;padding:1.2rem;border-radius:0 10px 10px 10px;overflow:auto;max-height:420px;font-size:.8rem;line-height:1.55}
+.cta{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.5rem}
+.cta ul{margin:.4rem 0 0;padding-left:1.2rem;color:var(--muted)}
+a{color:var(--blue)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:2rem 0}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.table-wrap{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="eyebrow">Google Sheet 自動化・網路爬蟲</p>
+  <h1>匯率自動記錄 + 到價通知</h1>
+  <p class="lead">每天早上 10 點自動抓臺灣銀行牌告匯率，寫進 Google Sheet 做成歷史紀錄；美金、日圓跌到你設定的價格，就自動寄 Email 通知。不用開電腦、不用付伺服器費。</p>
+  <ul class="pills"><li>Google Apps Script</li><li>定時觸發</li><li>CSV 爬蟲</li><li>Email 通知</li><li>Python 版本</li></ul>
+</div></header>
+
+<main class="wrap">
+  <section>
+    <h2>運作流程</h2>
+    <div class="flow">
+      <div class="step"><strong>定時觸發</strong><p>Apps Script 排程每天固定時間執行，免架主機。</p></div>
+      <div class="step"><strong>抓取匯率</strong><p>下載台銀官方 CSV，解析現金與即期買賣價。</p></div>
+      <div class="step"><strong>寫入試算表</strong><p>追加到「匯率紀錄」工作表，可直接做圖表、樞紐分析。</p></div>
+      <div class="step"><strong>到價通知</strong><p>比對「設定」工作表的目標價，達標就寄信（可改 LINE 通知）。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>互動預覽</h2>
+    <div class="sheet">
+      <div class="sheet-bar"><span class="icon"></span><strong>匯率紀錄</strong><span style="color:var(--muted)">— Google 試算表（示意畫面）</span></div>
+      <div class="controls">
+        <label>幣別 <select id="cur"><option value="USD">USD 美金</option><option value="JPY">JPY 日圓</option></select></label>
+        <label>目標價（即期賣出 ≤）<input id="target" type="number" step="0.001"></label>
+      </div>
+      <div class="grid">
+        <div class="table-wrap"><table><thead><tr><th>日期</th><th>現金買入</th><th>現金賣出</th><th>即期買入</th><th>即期賣出</th></tr></thead><tbody id="rows"></tbody></table></div>
+        <div>
+          <div class="chart"><svg id="chart" viewBox="0 0 400 220" role="img" aria-label="即期賣出匯率走勢"></svg></div>
+          <p class="alert" id="alert"></p>
+        </div>
+      </div>
+    </div>
+    <p class="note">※ 預覽使用模擬數據示範介面與通知邏輯，實際部署後資料來自臺灣銀行每日牌告匯率。</p>
+  </section>
+
+  <section>
+    <h2>程式碼</h2>
+    <div class="code-tabs"><button class="active" data-src="Code.gs">Apps Script（Code.gs）</button><button data-src="crawler.py">Python 爬蟲（crawler.py）</button></div>
+    <pre><code id="code">載入中…</code></pre>
+  </section>
+
+  <section>
+    <div class="cta">
+      <h2>同樣的做法可以用在</h2>
+      <ul>
+        <li>每天抓競品價格、庫存，整理成報表</li>
+        <li>表單回覆自動寄確認信、通知負責人</li>
+        <li>多張試算表自動彙整成月報，寄給主管</li>
+        <li>公開資料（公告、標案、天氣）定時追蹤</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>示範作品・<a href="../">回作品集</a></footer>
+
+<script>
+// 模擬 30 天資料（固定亂數種子，每次結果相同）
+function seeded(s){return()=>(s=(s*16807)%2147483647)/2147483647}
+const BASE={USD:{mid:32.35,vol:.06,spread:.15,cash:.34,d:3},JPY:{mid:.2105,vol:.0012,spread:.005,cash:.004,d:4}};
+function gen(code){
+  const b=BASE[code],rnd=seeded(code==='USD'?42:7),out=[];let m=b.mid;
+  const today=new Date();
+  for(let i=29;i>=0;i--){
+    m+= (rnd()-.5)*b.vol*2 + (b.mid-m)*.08;
+    const dt=new Date(today);dt.setDate(today.getDate()-i);
+    if(dt.getDay()===0||dt.getDay()===6)continue;
+    const f=v=>+v.toFixed(b.d);
+    out.push({date:`${dt.getMonth()+1}/${dt.getDate()}`,cb:f(m-b.cash),cs:f(m+b.cash),sb:f(m-b.spread/2),ss:f(m+b.spread/2)});
+  }
+  return out;
+}
+const $=id=>document.getElementById(id);
+const defaultTarget=c=>{const v=gen(c).map(r=>r.ss).sort((a,b)=>a-b);return v[Math.floor(v.length*.25)]};
+function render(){
+  const code=$('cur').value,data=gen(code),t=parseFloat($('target').value);
+  $('rows').innerHTML=data.slice().reverse().map(r=>`<tr class="${r.ss<=t?'hit':''}"><td>${r.date}</td><td>${r.cb}</td><td>${r.cs}</td><td>${r.sb}</td><td>${r.ss}</td></tr>`).join('');
+  const vals=data.map(r=>r.ss),lo=Math.min(...vals,t||Infinity),hi=Math.max(...vals,t||-Infinity),pad=(hi-lo)*.15||.01;
+  const X=i=>30+i*(360/(data.length-1)),Y=v=>200-((v-(lo-pad))/((hi+pad)-(lo-pad)))*180;
+  const pts=data.map((r,i)=>`${X(i).toFixed(1)},${Y(r.ss).toFixed(1)}`).join(' ');
+  let svg=`<polyline fill="none" stroke="#188038" stroke-width="2.5" stroke-linejoin="round" points="${pts}"/>`;
+  data.forEach((r,i)=>{if(r.ss<=t)svg+=`<circle cx="${X(i)}" cy="${Y(r.ss)}" r="4" fill="#c5221f"/>`});
+  if(!isNaN(t))svg+=`<line x1="30" x2="390" y1="${Y(t)}" y2="${Y(t)}" stroke="#c5221f" stroke-dasharray="5 4"/><text x="388" y="${Y(t)-6}" text-anchor="end" font-size="11" fill="#c5221f">目標 ${t}</text>`;
+  svg+=`<text x="30" y="216" font-size="11" fill="#5f6368">${data[0].date}</text><text x="390" y="216" font-size="11" fill="#5f6368" text-anchor="end">${data.at(-1).date}</text>`;
+  $('chart').innerHTML=svg;
+  const last=data.at(-1),hits=data.filter(r=>r.ss<=t).length,a=$('alert');
+  a.className='alert'+(last.ss<=t?' on':'');
+  a.textContent=isNaN(t)?'輸入目標價看看通知效果':last.ss<=t
+    ?`📧 今日 ${code} 即期賣出 ${last.ss} ≤ 目標 ${t}，系統會自動寄出通知信。（近 30 天共 ${hits} 天達標）`
+    :`今日 ${code} 即期賣出 ${last.ss}，尚未到目標 ${t}。近 30 天有 ${hits} 天達標。`;
+}
+$('cur').addEventListener('change',()=>{$('target').value=defaultTarget($('cur').value);render()});
+$('target').addEventListener('input',render);
+$('target').value=defaultTarget('USD');render();
+
+const cache={};
+async function show(src){
+  document.querySelectorAll('.code-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.src===src));
+  try{cache[src]??=await (await fetch(src)).text();$('code').textContent=cache[src];}
+  catch{$('code').textContent=`請直接開啟 ${src} 檔案查看。`;}
+}
+document.querySelectorAll('.code-tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.src)));
+show('Code.gs');
+</script>
+</body>
+</html>
