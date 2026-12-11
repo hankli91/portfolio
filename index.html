@@ -3,89 +3,341 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>作品集｜形象網站・Google Sheet 自動化・爬蟲</title>
-<meta name="description" content="個人工作室作品集：店家形象網站、Google Sheet 自動化、資料爬蟲。小預算、快速交付。">
-<meta property="og:title" content="作品集｜形象網站・自動化工具">
+<title>HankLIfe 工作室｜形象網站・LINE 機器人・自動化工具</title>
+<meta name="description" content="HankLIfe 工作室（李宇浩 Hank Li）：形象網站、LINE 官方帳號機器人、Excel／Google Sheet 自動化與資料爬蟲。小預算、24 小時內報價、分段付款。">
+<meta property="og:title" content="HankLIfe 工作室｜形象網站・LINE 機器人・自動化工具">
+<meta property="og:description" content="小而快的數位工具：形象網站、LINE 機器人、Google Sheet 自動化、資料爬蟲。">
 <meta property="og:type" content="website">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<meta property="og:url" content="https://hankli91.github.io/portfolio/">
+<meta property="og:image" content="https://hankli91.github.io/portfolio/assets/img/og.png">
+<meta name="theme-color" content="#1B2640">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:#f6f5f2;color:#222;line-height:1.7}
-.wrap{max-width:1040px;margin:auto;padding:0 5vw}
-header{padding:4rem 0 2rem}
-h1{font-size:clamp(1.8rem,5vw,2.6rem);margin:0 0 .5rem;line-height:1.3}
-.lead{color:#555;max-width:620px;margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;padding:2rem 0 3rem}
-.card{background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 4px 18px rgba(0,0,0,.06);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
-.card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,0,0,.1)}
-.thumb{aspect-ratio:16/10;background:var(--bg) center/cover}
-.body{padding:1.2rem 1.4rem 1.4rem;flex:1;display:flex;flex-direction:column}
-.cat{font-size:.8rem;font-weight:700;color:var(--c)}
-h2{font-size:1.2rem;margin:.2rem 0 .4rem}
-.body p{color:#666;font-size:.93rem;margin:0 0 1rem;flex:1}
-.tags{display:flex;flex-wrap:wrap;gap:.4rem}
-.tags span{font-size:.75rem;background:#f1f0ec;padding:.1rem .6rem;border-radius:999px;color:#555}
-.services{background:#fff;border-radius:16px;padding:2rem;margin-bottom:3rem}
-.services h2{margin-top:0}
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
-.svc div{border-left:3px solid #d9825b;padding-left:.9rem}
-.svc strong{display:block}.svc span{color:#666;font-size:.9rem}
-.section-title{font-size:1.4rem;margin:0 0 .3rem}
-.section-lead{color:#666;margin:0}
-.own{padding-top:1.5rem}
-.card.static:hover{transform:none;box-shadow:0 4px 18px rgba(0,0,0,.06)}
-.thumb.icon{display:grid;place-items:center;font-size:3rem}
-.note{font-size:.8rem;color:#999;margin-top:.6rem}
-footer{text-align:center;color:#888;font-size:.85rem;padding:0 0 2rem}
+:root{--navy:#1B2640;--navy-2:#243150;--blue:#2F7BF6;--blue-soft:#e8f0fe;--ink:#1d2433;--muted:#5b6475;--line:#e4e7ee;--bg:#f7f8fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.en{font-family:Inter,"Noto Sans TC",sans-serif}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(27,38,64,.92);backdrop-filter:saturate(1.4) blur(10px);color:#fff}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:Inter,sans-serif;font-weight:800;font-size:1.35rem;letter-spacing:-.02em;text-decoration:none;color:#fff}
+.brand b{color:var(--blue);font-weight:800}
+.brand small{font-size:.62rem;letter-spacing:.32em;color:#8f9bb5;margin-left:.6rem;font-weight:500;vertical-align:middle}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:.95rem}
+.nav ul a{text-decoration:none;color:#c9d1e3}
+.nav ul a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.75rem 1.4rem;border-radius:10px;font-weight:700;text-decoration:none;font-size:.98rem;transition:transform .15s,background .15s,box-shadow .15s}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 6px 18px rgba(47,123,246,.35)}
+.btn-primary:hover{transform:translateY(-1px);background:#2368d8}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.35);color:#fff}
+.btn-ghost:hover{border-color:#fff}
+.nav .btn{padding:.5rem 1rem;font-size:.9rem}
+
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 85% -10%,rgba(47,123,246,.35),transparent 60%),var(--navy);color:#fff;padding:88px 0 96px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+.eyebrow{display:inline-block;font-size:.85rem;font-weight:700;letter-spacing:.08em;color:#9cc0ff;background:rgba(47,123,246,.15);border:1px solid rgba(47,123,246,.35);padding:.3rem .8rem;border-radius:999px;margin-bottom:1.2rem}
+.hero h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.25;margin:0 0 1.2rem;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p.lead{font-size:1.1rem;color:#c3cbdc;max-width:560px;margin:0 0 2rem}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:32px;margin-top:2.6rem;flex-wrap:wrap}
+.facts div{font-size:.88rem;color:#97a3bd}
+.facts strong{display:block;font-family:Inter,sans-serif;font-size:1.6rem;color:#fff;line-height:1.2}
+.portrait{position:relative;justify-self:center}
+.portrait img{width:320px;aspect-ratio:1;object-fit:cover;border-radius:28px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.portrait::before{content:"";position:absolute;inset:-14px -14px 14px 14px;border:2px solid rgba(47,123,246,.6);border-radius:32px;z-index:-1}
+.portrait figcaption{position:absolute;left:-28px;bottom:24px;background:#fff;color:var(--ink);border-radius:14px;padding:.7rem 1rem;box-shadow:0 12px 30px rgba(0,0,0,.2);font-size:.85rem;line-height:1.4}
+.portrait figcaption strong{display:block;font-size:1rem}
+
+/* sections */
+section.block{padding:96px 0}
+.head{max-width:640px;margin-bottom:44px}
+.kicker{font-family:Inter,sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.2em;color:var(--blue);text-transform:uppercase}
+.head h2{font-size:clamp(1.6rem,3.2vw,2.2rem);margin:.3rem 0 .6rem;line-height:1.35}
+.head p{color:var(--muted);margin:0}
+.sub{display:flex;align-items:baseline;gap:12px;margin:0 0 20px}
+.sub h3{margin:0;font-size:1.15rem}
+.sub span{color:var(--muted);font-size:.92rem}
+
+/* work cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid + .sub{margin-top:56px}
+.work{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s}
+a.work:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(27,38,64,.12);border-color:#cfd8ea}
+.shot{position:relative;aspect-ratio:16/10;background:#eef1f6;overflow:hidden;border-bottom:1px solid var(--line)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
+a.work:hover .shot img{transform:scale(1.04)}
+.shot .badge{position:absolute;top:12px;left:12px;background:rgba(27,38,64,.85);color:#fff;font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:999px}
+.shot.app{display:grid;place-items:center;background:linear-gradient(150deg,var(--navy),#2c3d66)}
+.shot.app .mark{text-align:center;color:#fff}
+.shot.app .mark .icon{width:72px;height:72px;margin:0 auto 12px;border-radius:18px;background:var(--blue);display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:800;font-size:1.8rem;box-shadow:0 10px 24px rgba(47,123,246,.45)}
+.shot.app .mark span{font-size:.85rem;color:#aab6cf}
+.work .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.work .cat{font-size:.8rem;font-weight:700;color:var(--blue)}
+.work h4{font-size:1.12rem;margin:.25rem 0 .45rem}
+.work p{color:var(--muted);font-size:.93rem;margin:0 0 1rem;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:.75rem;background:var(--bg);border:1px solid var(--line);padding:.1rem .6rem;border-radius:999px;color:#4a5366}
+.more{margin-top:14px;font-size:.88rem;font-weight:700;color:var(--blue)}
+.more.mute{color:#8a93a5;font-weight:500}
+
+/* services */
+.services{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.svc .card{border:1px solid var(--line);border-radius:18px;padding:26px 22px;display:flex;flex-direction:column;background:#fff}
+.svc .card.hot{border:2px solid var(--blue);box-shadow:0 14px 36px rgba(47,123,246,.14);position:relative}
+.svc .card.hot::after{content:"最多人選";position:absolute;top:-12px;right:18px;background:var(--blue);color:#fff;font-size:.75rem;font-weight:700;padding:.15rem .7rem;border-radius:999px}
+.svc .ico{width:44px;height:44px;border-radius:12px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;margin-bottom:14px}
+.svc .ico svg{width:22px;height:22px}
+.svc h3{margin:0 0 .3rem;font-size:1.1rem}
+.svc .price{font-family:Inter,sans-serif;font-weight:800;font-size:1.6rem;color:var(--navy);margin:.4rem 0 .2rem}
+.svc .price small{font-size:.85rem;font-weight:500;color:var(--muted);font-family:"Noto Sans TC",sans-serif}
+.svc .time{font-size:.85rem;color:var(--muted);margin-bottom:.9rem}
+.svc ul{list-style:none;padding:0;margin:0;font-size:.9rem;color:#3e4658}
+.svc li{padding:.3rem 0 .3rem 1.4rem;position:relative}
+.svc li::before{content:"";position:absolute;left:0;top:.75rem;width:.8rem;height:.45rem;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg)}
+.note{margin-top:28px;display:flex;gap:28px;flex-wrap:wrap;color:var(--muted);font-size:.92rem}
+.note b{color:var(--ink)}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 22px}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:Inter,sans-serif;font-weight:800;font-size:1.9rem;color:var(--blue);display:block;line-height:1;margin-bottom:12px}
+.step h3{margin:0 0 .3rem;font-size:1.05rem}
+.step p{margin:0;color:var(--muted);font-size:.92rem}
+
+/* about */
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.about{grid-template-columns:1.1fr .9fr}
+.timeline{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 26px}
+.timeline>div:not(.creds){padding:18px 0;border-bottom:1px solid var(--line)}
+.timeline>div:nth-last-child(2){border-bottom:0}
+.timeline span.en{font-size:.72rem;font-weight:700;letter-spacing:.18em;color:var(--blue)}
+.timeline strong{display:block;font-size:1rem;margin-top:2px}
+.timeline p{margin:0;color:var(--muted);font-size:.88rem}
+.timeline .creds{padding:4px 0 20px;margin-top:0}
+.about h2{margin-top:.3rem}
+.about p{color:#3e4658}
+.creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.creds span{background:var(--blue-soft);color:#1f4fae;font-size:.82rem;font-weight:500;padding:.25rem .75rem;border-radius:999px}
+
+/* contact */
+.contact{background:var(--navy);color:#fff;border-radius:28px;padding:56px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;background-image:radial-gradient(600px 300px at 100% 0,rgba(47,123,246,.35),transparent 60%)}
+.contact h2{margin:0 0 .6rem;font-size:clamp(1.5rem,3vw,2rem)}
+.contact p{color:#c3cbdc;margin:0}
+.contact dl{margin:0;display:grid;gap:14px}
+.contact dt{font-size:.8rem;color:#8f9bb5;letter-spacing:.06em}
+.contact dd{margin:0;font-weight:700}
+footer{padding:40px 0 48px;color:#8a93a5;font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:960px){
+  .hero .wrap,.about,.contact{grid-template-columns:1fr}
+  .portrait{order:-1}.portrait img{width:220px}.portrait figcaption{left:auto;right:-16px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .svc,.steps{grid-template-columns:repeat(2,1fr)}
+  .nav ul{display:none}
+}
+@media (max-width:600px){
+  .hero{padding:56px 0 64px}
+  section.block{padding:64px 0}
+  .grid,.svc,.steps{grid-template-columns:1fr}
+  .contact{padding:36px 26px;border-radius:22px}
+  .brand small{display:none}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <h1>形象網站・自動化工具 作品集</h1>
-  <p class="lead">幫小店家、工作室把網站架好，把重複的試算表工作交給程式。以下是示範作品，點進去可以直接操作；下方還有我自己開發的產品。</p>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Hank<b>LI</b>fe<small>STUDIO</small></a>
+    <ul>
+      <li><a href="#work">作品</a></li>
+      <li><a href="#services">服務與價格</a></li>
+      <li><a href="#process">合作流程</a></li>
+      <li><a href="#about">關於我</a></li>
+    </ul>
+    <a class="btn btn-primary" href="#contact">免費諮詢</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">台中・可遠端服務全台</span>
+      <h1>小店家、工作室的<br><em>數位工具</em>，交給我。</h1>
+      <p class="lead">我是李宇浩 Hank Li，HankLIfe 工作室負責人。專做「小而快」的數位工具：形象網站、LINE 自動回覆機器人、Google Sheet 自動化與資料爬蟲。預算有限也歡迎詢問，我會建議最省錢、夠用的做法。</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#contact">免費諮詢，24 小時內報價</a>
+        <a class="btn btn-ghost" href="#work">看作品</a>
+      </div>
+      <div class="facts">
+        <div><strong class="en">6+</strong>年科技業經驗</div>
+        <div><strong class="en">24h</strong>內給書面報價</div>
+        <div><strong class="en">30</strong>天免費修正保固</div>
+      </div>
+    </div>
+    <figure class="portrait">
+      <img src="assets/img/hank.webp" alt="李宇浩 Hank Li" width="320" height="320">
+      <figcaption><strong>李宇浩 Hank Li</strong>HankLIfe 工作室</figcaption>
+    </figure>
+  </div>
 </header>
-<main class="grid">
-  <a class="card" href="cafe/" style="--bg:url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=70');--c:#6b4f3a">
-    <div class="thumb"></div>
-    <div class="body"><span class="cat">餐飲形象網站</span><h2>巷口森林咖啡</h2><p>單頁式咖啡廳網站：菜單、環境照、地圖、LINE 訂位按鈕，手機瀏覽優先。</p><div class="tags"><span>RWD</span><span>SEO</span><span>Google 地圖</span></div></div>
-  </a>
-  <a class="card" href="studio/" style="--bg:url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&q=70');--c:#b9643f">
-    <div class="thumb"></div>
-    <div class="body"><span class="cat">工作室形象網站</span><h2>光合瑜珈 Lumen Yoga</h2><p>課程介紹、平日／週末課表切換、方案價格、師資、FAQ 與線上預約表單。</p><div class="tags"><span>RWD</span><span>課表</span><span>預約表單</span></div></div>
-  </a>
-  <a class="card" href="rate-tracker/" style="--bg:linear-gradient(135deg,#e6f4ea,#c8e6c9);--c:#188038">
-    <div class="thumb" style="display:grid;place-items:center;font-size:3rem">📈</div>
-    <div class="body"><span class="cat">Google Sheet 自動化・爬蟲</span><h2>匯率自動記錄 + 到價通知</h2><p>每天自動抓台銀匯率寫入試算表，跌到目標價自動寄信。附 Apps Script 與 Python 兩種版本。</p><div class="tags"><span>Apps Script</span><span>Python</span><span>排程</span></div></div>
-  </a>
+
+<main>
+<section class="block" id="work">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Portfolio</span>
+      <h2>作品</h2>
+      <p>點進去都可以直接操作。接案示範作品展示常見的店家需求，自己開發的產品則是從規劃、開發到上線一手包辦。</p>
+    </div>
+
+    <div class="sub"><h3>接案示範作品</h3><span>店家名稱與內容為示範用途</span></div>
+    <div class="grid">
+      <a class="work" href="cafe/">
+        <div class="shot"><img src="assets/img/cafe.webp" alt="巷口森林咖啡網站首頁截圖" loading="lazy" width="800" height="500"></div>
+        <div class="body"><span class="cat">餐飲形象網站</span><h4>巷口森林咖啡</h4><p>單頁式咖啡廳網站：菜單、環境照、地圖、LINE 訂位按鈕，手機瀏覽優先。</p><div class="tags"><span>RWD</span><span>SEO</span><span>Google 地圖</span></div><span class="more">看網站 →</span></div>
+      </a>
+      <a class="work" href="studio/">
+        <div class="shot"><img src="assets/img/studio.webp" alt="光合瑜珈網站首頁截圖" loading="lazy" width="800" height="500"></div>
+        <div class="body"><span class="cat">工作室形象網站</span><h4>光合瑜珈 Lumen Yoga</h4><p>課程介紹、平日／週末課表切換、方案價格、師資、FAQ 與線上預約表單。</p><div class="tags"><span>RWD</span><span>課表</span><span>預約表單</span></div><span class="more">看網站 →</span></div>
+      </a>
+      <a class="work" href="rate-tracker/">
+        <div class="shot"><img src="assets/img/rate.webp" alt="匯率自動記錄互動預覽截圖" loading="lazy" width="800" height="500"></div>
+        <div class="body"><span class="cat">Google Sheet 自動化・爬蟲</span><h4>匯率自動記錄 + 到價通知</h4><p>每天自動抓台銀匯率寫入試算表，跌到目標價自動寄信。附 Apps Script 與 Python 兩種版本。</p><div class="tags"><span>Apps Script</span><span>Python</span><span>排程</span></div><span class="more">看示範 →</span></div>
+      </a>
+    </div>
+
+    <div class="sub"><h3>自己開發的產品</h3><span>真實上線、持續維護中</span></div>
+    <div class="grid">
+      <a class="work" href="https://bujiu.app" target="_blank" rel="noopener">
+        <div class="shot"><img src="assets/img/bujiu.webp" alt="不揪 BUJIU 首頁截圖" loading="lazy" width="800" height="500"><span class="badge">已上線</span></div>
+        <div class="body"><span class="cat">Web App</span><h4>不揪 BUJIU 揪團出遊規劃</h4><p>露營、一日遊、出國都能用：分享邀請確認誰要去、認領用品分工、花費一起記帳結算。有免登入示範團可以直接體驗。</p><div class="tags"><span>多人協作</span><span>用品分工</span><span>分帳</span></div><span class="more">前往 bujiu.app ↗</span></div>
+      </a>
+      <a class="work" href="https://nagasnow-2027.buzzandeye.workers.dev/" target="_blank" rel="noopener">
+        <div class="shot"><img src="assets/img/nagasnow.webp" alt="NAGASNOW 長野滑雪教學網站首頁截圖" loading="lazy" width="800" height="500"><span class="badge">2027 雪季</span></div>
+        <div class="body"><span class="cat">形象網站 + 管理後台</span><h4>NAGASNOW 長野滑雪教學</h4><p>中英文滑雪教練網站：課程介紹、雪場選擇、預約詢問，另有管理後台可以維護內容與詢問紀錄。</p><div class="tags"><span>Cloudflare Workers</span><span>多語系</span><span>後台</span></div><span class="more">看網站 ↗</span></div>
+      </a>
+      <div class="work">
+        <div class="shot app"><div class="mark"><div class="icon">$</div><span>iPhone App・開發中</span></div></div>
+        <div class="body"><span class="cat">iPhone App</span><h4>記帳 App</h4><p>iPhone 優先的記帳 App：快速記帳鍵盤、帳務核心與雲端同步 API，含自動化測試與 CI。</p><div class="tags"><span>TypeScript</span><span>Expo</span><span>Cloudflare</span></div><span class="more mute">原始碼未公開，可於洽談時展示</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block services" id="services">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Services &amp; Pricing</span>
+      <h2>服務與價格</h2>
+      <p>價格公開透明，實際報價依需求調整。所有方案都含 2 次修改、操作說明與交付後 30 天免費修正。</p>
+    </div>
+    <div class="svc">
+      <div class="card hot">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></div>
+        <h3>形象網站</h3>
+        <div class="price">NT$6,000<small> 起</small></div>
+        <div class="time">一頁式約 7 天・5 頁 NT$12,000 約 14 天</div>
+        <ul><li>手機電腦都好看</li><li>基本 SEO、Google 地圖</li><li>聯絡表單、LINE 按鈕</li></ul>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+        <h3>LINE 機器人</h3>
+        <div class="price">NT$5,000<small> 起</small></div>
+        <div class="time">基礎 5 天・智慧客服 NT$10,000・預約接單 NT$15,000</div>
+        <ul><li>圖文選單、關鍵字自動回覆</li><li>常見問題自動判斷</li><li>預約資料自動進 Google Sheet</li></ul>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></div>
+        <h3>Sheet 自動化</h3>
+        <div class="price">NT$3,000<small> 起</small></div>
+        <div class="time">公式報表 3 天・自動化腳本 NT$6,000 起</div>
+        <ul><li>公式、樞紐分析、格式整理</li><li>自動彙整、寄信、產生 PDF</li><li>定時執行，免主機費</li></ul>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/></svg></div>
+        <h3>資料爬蟲</h3>
+        <div class="price">NT$5,000<small> 起</small></div>
+        <div class="time">單一網站約 5 天・每日自動更新 NT$10,000 起</div>
+        <ul><li>價格、商品資料整理成 Excel</li><li>可設定每天自動更新</li><li>只抓公開資料，合法合規</li></ul>
+      </div>
+    </div>
+    <div class="note">
+      <span><b>付款：</b>開工 50%，驗收 50%</span>
+      <span><b>加購：</b>網站多一頁 NT$1,500、多語系 NT$3,000、月費維護 NT$1,000 起</span>
+      <span><b>所有權：</b>網域與帳號開在您名下</span>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="process">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Process</span>
+      <h2>合作流程</h2>
+      <p>先把需求問清楚再動工，每一步都有書面確認。</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>免費諮詢</h3><p>聊聊您的需求和預算，24 小時內給書面報價與時程。</p></div>
+      <div class="step"><h3>確認開工</h3><p>確認範圍與交付日，付 50% 訂金後開始製作。</p></div>
+      <div class="step"><h3>製作與修改</h3><p>過程中隨時看進度，含 2 次修改。</p></div>
+      <div class="step"><h3>交付與保固</h3><p>驗收後付尾款，附操作說明，30 天內免費修正。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="about" style="padding-top:0">
+  <div class="wrap about">
+    <div>
+      <span class="kicker">About</span>
+      <h2>懂技術，也懂溝通</h2>
+      <p>國立屏東大學電腦與通訊系畢業，6 年以上科技業經驗。現任網路科技公司 FAE 技術工程師，負責客製化系統專案從需求確認、規格、時程到上線，也處理 API 測試、SQL 資料與版本流程。曾任台灣美光自動化工程師，負責產線自動化設備與 MES 系統優化。</p>
+      <p>做過大公司的系統，更知道小店家要的是什麼：好用、好維護、不浪費錢。</p>
+    </div>
+    <div class="timeline">
+      <div><span class="en">NOW</span><strong>網路科技公司 FAE 技術工程師</strong><p>客製化系統專案、API 測試、SQL、版本流程</p></div>
+      <div><span class="en">BEFORE</span><strong>台灣美光 自動化工程師</strong><p>產線自動化設備、MES 系統優化</p></div>
+      <div><span class="en">EDU</span><strong>國立屏東大學 電腦與通訊系</strong><p>丙級網頁設計、網路架設等證照</p></div>
+      <div class="creds"><span>丙級網頁設計</span><span>丙級網路架設</span><span>乙級電腦硬體裝修</span><span>Red Hat 認證工程師</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>有想法了嗎？先聊聊，不收費。</h2>
+        <p>告訴我您的產業、想做的事和預計上線時間，我會在 24 小時內回覆建議方案與報價。</p>
+      </div>
+      <dl>
+        <div><dt>接案平台</dt><dd>Tasker 出任務・PRO360・518 外包，搜尋「HankLIfe」</dd></div>
+        <div><dt>可聯絡時段</dt><dd>每天 11:00–23:00</dd></div>
+        <div><dt>服務地區</dt><dd>台中，可遠端服務全台</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
 </main>
-<section>
-  <h2 class="section-title">自己開發的產品</h2>
-  <p class="section-lead">除了接案示範，我也自己做產品，從規劃、開發到上線都一手包辦。</p>
-</section>
-<div class="grid own">
-  <a class="card" href="https://bujiu.app" target="_blank" rel="noopener" style="--bg:linear-gradient(135deg,#fff3e0,#ffd8a8);--c:#d9480f">
-    <div class="thumb icon">🏕️</div>
-    <div class="body"><span class="cat">Web App・已上線</span><h2>不揪 BUJIU 揪團出遊規劃</h2><p>露營、一日遊、出國都能用：分享邀請確認誰要去、認領用品分工、花費一起記帳結算。有免登入示範團可以直接體驗。</p><div class="tags"><span>Web App</span><span>多人協作</span><span>分帳</span></div></div>
-  </a>
-  <a class="card" href="https://nagasnow-2027.buzzandeye.workers.dev/" target="_blank" rel="noopener" style="--bg:linear-gradient(135deg,#e7f5ff,#a5d8ff);--c:#1864ab">
-    <div class="thumb icon">🏂</div>
-    <div class="body"><span class="cat">形象網站 + 管理後台</span><h2>NAGASNOW 長野滑雪教學</h2><p>中英文滑雪教練網站：課程介紹、雪場選擇、預約詢問，另有管理後台可以維護內容與詢問紀錄。</p><div class="tags"><span>Cloudflare Workers</span><span>預約詢問</span><span>後台</span></div><span class="note">2027 雪季課程預約中</span></div>
-  </a>
-  <div class="card static" style="--bg:linear-gradient(135deg,#ebfbee,#b2f2bb);--c:#2b8a3e">
-    <div class="thumb icon">💰</div>
-    <div class="body"><span class="cat">iPhone App</span><h2>記帳 App</h2><p>iPhone 優先的記帳 App：快速記帳鍵盤、帳務核心與雲端同步 API，含自動化測試與 CI。</p><div class="tags"><span>TypeScript</span><span>Expo</span><span>Cloudflare</span></div><span class="note">原始碼未公開，可於洽談時展示</span></div>
+
+<footer>
+  <div class="wrap">
+    <span class="en">© 2026 HankLIfe Studio</span>
+    <span>接案示範作品中的店家名稱與內容皆為示範用途</span>
   </div>
-</div>
-<section class="services">
-  <h2>服務項目</h2>
-  <div class="svc">
-    <div><strong>一頁式形象網站</strong><span>NT$6,000 起・約 5 個工作天</span></div>
-    <div><strong>5 頁形象網站</strong><span>NT$12,000 起・約 10 個工作天</span></div>
-    <div><strong>Google Sheet 公式／自動化</strong><span>NT$3,000 起</span></div>
-    <div><strong>資料爬蟲</strong><span>NT$5,000 起</span></div>
-  </div>
-</section>
-</div>
-<footer>© 2026・示範作品中的店家名稱與內容皆為示範用途</footer>
+</footer>
 </body>
 </html>
