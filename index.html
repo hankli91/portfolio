@@ -29,6 +29,12 @@ h2{font-size:1.2rem;margin:.2rem 0 .4rem}
 .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
 .svc div{border-left:3px solid #d9825b;padding-left:.9rem}
 .svc strong{display:block}.svc span{color:#666;font-size:.9rem}
+.section-title{font-size:1.4rem;margin:0 0 .3rem}
+.section-lead{color:#666;margin:0}
+.own{padding-top:1.5rem}
+.card.static:hover{transform:none;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.thumb.icon{display:grid;place-items:center;font-size:3rem}
+.note{font-size:.8rem;color:#999;margin-top:.6rem}
 footer{text-align:center;color:#888;font-size:.85rem;padding:0 0 2rem}
 </style>
 </head>
@@ -36,7 +42,7 @@ footer{text-align:center;color:#888;font-size:.85rem;padding:0 0 2rem}
 <div class="wrap">
 <header>
   <h1>形象網站・自動化工具 作品集</h1>
-  <p class="lead">幫小店家、工作室把網站架好，把重複的試算表工作交給程式。以下是示範作品，點進去可以直接操作。</p>
+  <p class="lead">幫小店家、工作室把網站架好，把重複的試算表工作交給程式。以下是示範作品，點進去可以直接操作；下方還有我自己開發的產品。</p>
 </header>
 <main class="grid">
   <a class="card" href="cafe/" style="--bg:url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=70');--c:#6b4f3a">
@@ -52,6 +58,24 @@ footer{text-align:center;color:#888;font-size:.85rem;padding:0 0 2rem}
     <div class="body"><span class="cat">Google Sheet 自動化・爬蟲</span><h2>匯率自動記錄 + 到價通知</h2><p>每天自動抓台銀匯率寫入試算表，跌到目標價自動寄信。附 Apps Script 與 Python 兩種版本。</p><div class="tags"><span>Apps Script</span><span>Python</span><span>排程</span></div></div>
   </a>
 </main>
+<section>
+  <h2 class="section-title">自己開發的產品</h2>
+  <p class="section-lead">除了接案示範，我也自己做產品，從規劃、開發到上線都一手包辦。</p>
+</section>
+<div class="grid own">
+  <a class="card" href="https://bujiu.app" target="_blank" rel="noopener" style="--bg:linear-gradient(135deg,#fff3e0,#ffd8a8);--c:#d9480f">
+    <div class="thumb icon">🏕️</div>
+    <div class="body"><span class="cat">Web App・已上線</span><h2>不揪 BUJIU 揪團出遊規劃</h2><p>露營、一日遊、出國都能用：分享邀請確認誰要去、認領用品分工、花費一起記帳結算。有免登入示範團可以直接體驗。</p><div class="tags"><span>Web App</span><span>多人協作</span><span>分帳</span></div></div>
+  </a>
+  <a class="card" href="https://nagasnow-2027.buzzandeye.workers.dev/" target="_blank" rel="noopener" style="--bg:linear-gradient(135deg,#e7f5ff,#a5d8ff);--c:#1864ab">
+    <div class="thumb icon">🏂</div>
+    <div class="body"><span class="cat">形象網站 + 管理後台</span><h2>NAGASNOW 長野滑雪教學</h2><p>中英文滑雪教練網站：課程介紹、雪場選擇、預約詢問，另有管理後台可以維護內容與詢問紀錄。</p><div class="tags"><span>Cloudflare Workers</span><span>預約詢問</span><span>後台</span></div><span class="note">2027 雪季課程預約中</span></div>
+  </a>
+  <div class="card static" style="--bg:linear-gradient(135deg,#ebfbee,#b2f2bb);--c:#2b8a3e">
+    <div class="thumb icon">💰</div>
+    <div class="body"><span class="cat">iPhone App</span><h2>記帳 App</h2><p>iPhone 優先的記帳 App：快速記帳鍵盤、帳務核心與雲端同步 API，含自動化測試與 CI。</p><div class="tags"><span>TypeScript</span><span>Expo</span><span>Cloudflare</span></div><span class="note">原始碼未公開，可於洽談時展示</span></div>
+  </div>
+</div>
 <section class="services">
   <h2>服務項目</h2>
   <div class="svc">
@@ -62,6 +86,6 @@ footer{text-align:center;color:#888;font-size:.85rem;padding:0 0 2rem}
   </div>
 </section>
 </div>
-<footer>© 2026・所有店家名稱與內容皆為示範用途</footer>
+<footer>© 2026・示範作品中的店家名稱與內容皆為示範用途</footer>
 </body>
 </html>
