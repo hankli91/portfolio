@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HankLIfe 工作室｜形象網站・LINE 機器人・自動化工具</title>
-<meta name="description" content="HankLIfe 工作室（李宇浩 Hank Li）：形象網站、LINE 官方帳號機器人、Excel／Google Sheet 自動化與資料爬蟲。小預算、24 小時內報價、分段付款。">
+<title>想獲客，找漢克｜HankLIfe 工作室・形象網站＋社群代營運</title>
+<meta name="description" content="想獲客，找漢克。HankLIfe 工作室（李宇浩 Hank Li）：店家形象網站＋LINE 預約、FB／IG 社群代營運、每月成效報告；也做 LINE 機器人、Google Sheet 自動化與爬蟲。">
 <meta property="og:title" content="HankLIfe 工作室｜形象網站・LINE 機器人・自動化工具">
 <meta property="og:description" content="小而快的數位工具：形象網站、LINE 機器人、Google Sheet 自動化、資料爬蟲。">
 <meta property="og:type" content="website">
@@ -93,7 +93,7 @@ a.work:hover .shot img{transform:scale(1.04)}
 
 /* services */
 .services{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .svc .card{border:1px solid var(--line);border-radius:18px;padding:26px 22px;display:flex;flex-direction:column;background:#fff}
 .svc .card.hot{border:2px solid var(--blue);box-shadow:0 14px 36px rgba(47,123,246,.14);position:relative}
 .svc .card.hot::after{content:"最多人選";position:absolute;top:-12px;right:18px;background:var(--blue);color:#fff;font-size:.75rem;font-weight:700;padding:.15rem .7rem;border-radius:999px}
@@ -141,6 +141,32 @@ a.work:hover .shot img{transform:scale(1.04)}
 footer{padding:40px 0 48px;color:#8a93a5;font-size:.85rem}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
+
+/* growth plans */
+.growth{background:linear-gradient(180deg,#fff, var(--bg))}
+.slogan{font-family:"Noto Sans TC",sans-serif;font-weight:700;color:var(--blue)}
+.plans-title{display:flex;align-items:baseline;gap:12px;margin:0 0 18px}
+.plans-title h3{margin:0;font-size:1.15rem}
+.plans-title span{color:var(--muted);font-size:.92rem}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.plans + .plans-title{margin-top:48px}
+.plan{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 24px;display:flex;flex-direction:column;position:relative}
+.plan.rec{border:2px solid var(--blue);box-shadow:0 14px 36px rgba(47,123,246,.14)}
+.plan.rec::after{content:"推薦";position:absolute;top:-12px;right:18px;background:var(--blue);color:#fff;font-size:.75rem;font-weight:700;padding:.15rem .7rem;border-radius:999px}
+.plan h4{margin:0;font-size:1.1rem}
+.plan .who{color:var(--muted);font-size:.88rem;margin:.2rem 0 .6rem}
+.plan .price{font-family:Inter,sans-serif;font-weight:800;font-size:1.8rem;color:var(--navy);line-height:1.2}
+.plan .price small{font-size:.85rem;font-weight:500;color:var(--muted);font-family:"Noto Sans TC",sans-serif}
+.plan .time{font-size:.85rem;color:var(--muted);margin:.2rem 0 1rem}
+.plan ul{list-style:none;padding:0;margin:0;font-size:.92rem;color:#3e4658}
+.plan li{padding:.3rem 0 .3rem 1.4rem;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:.75rem;width:.8rem;height:.45rem;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg)}
+.combo{margin-top:32px;background:var(--navy);color:#fff;border-radius:18px;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.combo strong{font-size:1.1rem}
+.combo p{margin:.2rem 0 0;color:#c3cbdc;font-size:.92rem}
+.promise{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;font-size:.9rem;color:var(--muted)}
+.promise b{display:block;color:var(--ink);margin-bottom:.15rem}
+@media (max-width:960px){.plans,.promise{grid-template-columns:1fr}}
 @media (max-width:960px){
   .hero .wrap,.about,.contact{grid-template-columns:1fr}
   .portrait{order:-1}.portrait img{width:220px}.portrait figcaption{left:auto;right:-16px}
@@ -164,7 +190,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <a class="brand" href="#top">Hank<b>LI</b>fe<small>STUDIO</small></a>
     <ul>
       <li><a href="#work">作品</a></li>
-      <li><a href="#services">服務與價格</a></li>
+      <li><a href="#growth">獲客方案</a></li>
+      <li><a href="#services">其他服務</a></li>
       <li><a href="#process">合作流程</a></li>
       <li><a href="#about">關於我</a></li>
     </ul>
@@ -175,9 +202,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="eyebrow">台中・可遠端服務全台</span>
-      <h1>小店家、工作室的<br><em>數位工具</em>，交給我。</h1>
-      <p class="lead">我是李宇浩 Hank Li，HankLIfe 工作室負責人。專做「小而快」的數位工具：形象網站、LINE 自動回覆機器人、Google Sheet 自動化與資料爬蟲。預算有限也歡迎詢問，我會建議最省錢、夠用的做法。</p>
+      <span class="eyebrow">想獲客，找漢克・台中／遠端服務全台</span>
+      <h1>小店家、工作室的<br><em>網路獲客</em>，交給我。</h1>
+      <p class="lead">我是李宇浩 Hank Li，HankLIfe 工作室負責人。幫店家把網站做好、把社群經營起來，讓網路上的客人變成預約。也做 LINE 機器人、Google Sheet 自動化與資料爬蟲。預算有限也歡迎詢問，我會建議最省錢、夠用的做法。</p>
       <div class="ctas">
         <a class="btn btn-primary" href="#contact">免費諮詢，24 小時內報價</a>
         <a class="btn btn-ghost" href="#work">看作品</a>
@@ -238,21 +265,72 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
+<section class="block growth" id="growth">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Growth Plans</span>
+      <h2><span class="slogan">想獲客，找漢克。</span><br>形象網站＋社群代營運</h2>
+      <p>網站負責讓客人找得到、信得過、約得到；社群代營運負責每個月持續曝光。網站一次做好，社群按月經營，每月附成效報告，花的每一分錢都看得到結果。</p>
+    </div>
+
+    <div class="plans-title"><h3>形象網站</h3><span>一次付費・開工 50%、上線 50%</span></div>
+    <div class="plans">
+      <div class="plan">
+        <h4>店家形象站</h4><div class="who">剛開店、先有個像樣的門面</div>
+        <div class="price">NT$15,000</div><div class="time">約 10 個工作天</div>
+        <ul><li>一頁式長版面，手機優先</li><li>LINE 預約／訂位按鈕</li><li>Google 地圖與商家檔案設定</li><li>GA4 流量追蹤、基本 SEO</li></ul>
+      </div>
+      <div class="plan rec">
+        <h4>獲客官網</h4><div class="who">想把網路上的客人變成預約</div>
+        <div class="price">NT$22,000</div><div class="time">約 14 個工作天</div>
+        <ul><li>5 頁以內：首頁、服務、作品／環境、關於、聯絡</li><li>線上預約表單，資料自動進 Google Sheet</li><li>新預約即時 LINE 通知您</li><li>GA4、SEO、Google 商家設定</li></ul>
+      </div>
+      <div class="plan">
+        <h4>預約／點餐官網</h4><div class="who">要讓客人自己選時段或點餐</div>
+        <div class="price">NT$30,000</div><div class="time">約 21 個工作天</div>
+        <ul><li>獲客官網全部內容</li><li>線上預約（選服務、時段）或線上點餐（選品項、取餐時間）</li><li>簡易管理表，一眼看完今天的單</li><li>不含線上刷卡金流，到店付款</li></ul>
+      </div>
+    </div>
+
+    <div class="plans-title"><h3>社群代營運</h3><span>按月計費・3 個月起</span></div>
+    <div class="plans">
+      <div class="plan">
+        <h4>基本</h4><div class="who">先讓粉專動起來</div>
+        <div class="price">NT$3,000<small> ／月</small></div><div class="time">FB 或 IG 擇一</div>
+        <ul><li>每月 4 篇貼文（文案＋圖片）</li><li>貼文排程發布</li><li>每月成效報告</li></ul>
+      </div>
+      <div class="plan rec">
+        <h4>成長</h4><div class="who">穩定曝光、不漏接詢問</div>
+        <div class="price">NT$5,000<small> ／月</small></div><div class="time">FB＋IG</div>
+        <ul><li>每月 8 篇貼文（文案＋圖片）</li><li>留言與私訊回覆協助：先擬好回覆，確認後才送出</li><li>Google 商家每月貼文</li><li>每月成效報告</li></ul>
+      </div>
+      <div class="plan">
+        <h4>全包</h4><div class="who">社群和網站都交給我</div>
+        <div class="price">NT$8,000<small> ／月</small></div><div class="time">FB＋IG＋Google 商家</div>
+        <ul><li>每月 12 篇貼文＋8 則限時動態</li><li>留言、私訊與 Google 評論回覆協助</li><li>網站內容小更新（菜單、價格、公告）</li><li>月報含網站流量分析與下月建議</li></ul>
+      </div>
+    </div>
+
+    <div class="combo">
+      <div><strong>網站＋代營運一起簽 6 個月，網站費打 9 折</strong><p>例如獲客官網＋成長方案：網站 NT$19,800，之後每月 NT$5,000。</p></div>
+      <a class="btn btn-primary" href="#contact">聊聊我的店適合哪個方案</a>
+    </div>
+    <div class="promise">
+      <div><b>帳號都在您名下</b>網域、粉專、IG、Google 商家都由您擁有，隨時可以收回。</div>
+      <div><b>只做正派經營</b>不買粉、不洗留言、不到別人的帳號自動留言或發廣告訊息。</div>
+      <div><b>費用說清楚</b>廣告投放預算、網域主機、到店拍攝另計，報價時一次列清楚。</div>
+    </div>
+  </div>
+</section>
+
 <section class="block services" id="services">
   <div class="wrap">
     <div class="head">
-      <span class="kicker">Services &amp; Pricing</span>
-      <h2>服務與價格</h2>
-      <p>價格公開透明，實際報價依需求調整。所有方案都含 2 次修改、操作說明與交付後 30 天免費修正。</p>
+      <span class="kicker">Other Services</span>
+      <h2>其他服務：小工具、單次需求</h2>
+      <p>不需要代營運，只想解決一件事也可以。所有方案都含 2 次修改、操作說明與交付後 30 天免費修正。</p>
     </div>
     <div class="svc">
-      <div class="card hot">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></div>
-        <h3>形象網站</h3>
-        <div class="price">NT$6,000<small> 起</small></div>
-        <div class="time">一頁式約 7 天・5 頁 NT$12,000 約 14 天</div>
-        <ul><li>手機電腦都好看</li><li>基本 SEO、Google 地圖</li><li>聯絡表單、LINE 按鈕</li></ul>
-      </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
         <h3>LINE 機器人</h3>
@@ -277,7 +355,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
     <div class="note">
       <span><b>付款：</b>開工 50%，驗收 50%</span>
-      <span><b>加購：</b>網站多一頁 NT$1,500、多語系 NT$3,000、月費維護 NT$1,000 起</span>
+      <span><b>加購：</b>網站多一頁 NT$1,500、多語系 NT$3,000、網站月費維護 NT$1,000 起</span>
       <span><b>所有權：</b>網域與帳號開在您名下</span>
     </div>
   </div>
