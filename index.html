@@ -138,6 +138,13 @@ a.work:hover .shot img{transform:scale(1.04)}
 .contact dl{margin:0;display:grid;gap:14px}
 .contact dt{font-size:.8rem;color:#8f9bb5;letter-spacing:.06em}
 .contact dd{margin:0;font-weight:700}
+.contact dd a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+.line-cta{margin-top:26px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.btn-line{background:#06C755;color:#fff;box-shadow:0 6px 18px rgba(6,199,85,.32)}
+.btn-line:hover{transform:translateY(-1px);background:#05b34c}
+.btn-line svg{width:20px;height:20px;flex:none}
+.line-qr{display:flex;align-items:center;gap:12px;color:#c3cbdc;font-size:.85rem;line-height:1.5}
+.line-qr img{width:84px;height:84px;background:#fff;padding:7px;border-radius:12px}
 footer{padding:40px 0 48px;color:#8a93a5;font-size:.85rem}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
@@ -179,6 +186,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   section.block{padding:64px 0}
   .grid,.svc,.steps{grid-template-columns:1fr}
   .contact{padding:36px 26px;border-radius:22px}
+  .line-cta .btn-line{width:100%;justify-content:center}
+  .line-qr{display:none}
   .brand small{display:none}
 }
 </style>
@@ -400,8 +409,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div>
         <h2>有想法了嗎？先聊聊，不收費。</h2>
         <p>告訴我您的產業、想做的事和預計上線時間，我會在 24 小時內回覆建議方案與報價。</p>
+        <div class="line-cta">
+          <a class="btn btn-line" href="https://line.me/R/ti/p/%40139tydwl" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.5 4.9 3.9 6.3L5 21l4.3-2.4c.9.2 1.8.3 2.7.3 5.5 0 10-3.6 10-8s-4.5-8-10-8Z"/></svg>
+            加 LINE 好友，直接聊
+          </a>
+          <div class="line-qr"><img src="assets/img/line-qr.svg" alt="LINE 官方帳號 @139tydwl 加好友 QR Code" width="84" height="84"><span>用電腦看？<br>手機掃碼加好友</span></div>
+        </div>
       </div>
       <dl>
+        <div><dt>LINE 官方帳號</dt><dd><a class="en" href="https://line.me/R/ti/p/%40139tydwl" target="_blank" rel="noopener">@139tydwl</a>（想獲客，找漢克）</dd></div>
         <div><dt>接案平台</dt><dd>Tasker 出任務・PRO360・518 外包，搜尋「HankLIfe」</dd></div>
         <div><dt>可聯絡時段</dt><dd>每天 11:00–23:00</dd></div>
         <div><dt>服務地區</dt><dd>台中，可遠端服務全台</dd></div>
