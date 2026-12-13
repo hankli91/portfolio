@@ -115,6 +115,7 @@ a.work:hover .shot img{transform:scale(1.04)}
 .step::before{counter-increment:s;content:"0" counter(s);font-family:Inter,sans-serif;font-weight:800;font-size:1.9rem;color:var(--blue);display:block;line-height:1;margin-bottom:12px}
 .step h3{margin:0 0 .3rem;font-size:1.05rem}
 .step p{margin:0;color:var(--muted);font-size:.92rem}
+.step .dur{display:inline-block;margin:0 0 .55rem;font-size:.8rem;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:.1rem .6rem;border-radius:999px}
 
 /* about */
 .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
@@ -378,10 +379,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <p>先把需求問清楚再動工，每一步都有書面確認。</p>
     </div>
     <div class="steps">
-      <div class="step"><h3>免費諮詢</h3><p>聊聊您的需求和預算，24 小時內給書面報價與時程。</p></div>
-      <div class="step"><h3>確認開工</h3><p>確認範圍與交付日，付 50% 訂金後開始製作。</p></div>
-      <div class="step"><h3>製作與修改</h3><p>過程中隨時看進度，含 2 次修改。</p></div>
-      <div class="step"><h3>交付與保固</h3><p>驗收後付尾款，附操作說明，30 天內免費修正。</p></div>
+      <div class="step"><h3>免費諮詢</h3><span class="dur">24 小時內回覆</span><p>聊聊您的需求和預算，24 小時內給書面報價與時程。</p></div>
+      <div class="step"><h3>確認開工</h3><span class="dur">約 1–2 天</span><p>確認範圍與交付日，付 50% 訂金後開始製作。</p></div>
+      <div class="step"><h3>製作與修改</h3><span class="dur">約 10–21 個工作天</span><p>依方案而定，過程中隨時看進度，含 2 次修改。</p></div>
+      <div class="step"><h3>交付與保固</h3><span class="dur">上線後保固 30 天</span><p>驗收後付尾款，附操作說明，30 天內免費修正。</p></div>
     </div>
   </div>
 </section>
@@ -391,7 +392,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div>
       <span class="kicker">About</span>
       <h2>懂技術，也懂溝通</h2>
-      <p>國立屏東大學電腦與通訊系畢業，6 年以上科技業經驗。現任網路科技公司 FAE 技術工程師，負責客製化系統專案從需求確認、規格、時程到上線，也處理 API 測試、SQL 資料與版本流程。曾任台灣美光自動化工程師，負責產線自動化設備與 MES 系統優化。</p>
+      <p>國立屏東大學電腦與通訊系畢業，6 年以上科技業經驗。現任網路科技公司 FAE 技術工程師近 5 年，每天在第一線處理客戶的需求與問題，負責客製化系統專案從需求確認、規格、時程到上線，也處理 API 測試、SQL 資料與版本流程。曾任台灣美光自動化工程師，負責產線自動化設備與 MES 系統優化。</p>
       <p>做過大公司的系統，更知道小店家要的是什麼：好用、好維護、不浪費錢。</p>
     </div>
     <div class="timeline">
