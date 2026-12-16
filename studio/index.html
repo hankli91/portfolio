@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <title>光合瑜珈 Lumen Yoga｜台中西區小班制瑜珈教室</title>
 <meta name="description" content="光合瑜珈是位於台中西區的小班制瑜珈教室，提供哈達、流動、陰瑜珈與孕婦瑜珈課程，首堂體驗 NT$350，線上即可預約。">
 <meta property="og:title" content="光合瑜珈 Lumen Yoga">
@@ -56,11 +57,11 @@
 
   <section id="schedule" class="section alt">
     <h2>本週課表</h2>
-    <div class="tabs" role="tablist">
-      <button role="tab" class="tab active" data-day="weekday" aria-selected="true">平日</button>
-      <button role="tab" class="tab" data-day="weekend" aria-selected="false">週末</button>
+    <div class="tabs" role="tablist" aria-label="課表時段">
+      <button type="button" role="tab" id="tab-weekday" class="tab active" data-day="weekday" aria-selected="true" aria-controls="panel-weekday" tabindex="0">平日</button>
+      <button type="button" role="tab" id="tab-weekend" class="tab" data-day="weekend" aria-selected="false" aria-controls="panel-weekend" tabindex="-1">週末</button>
     </div>
-    <div class="table-wrap">
+    <div class="table-wrap" id="panel-weekday" role="tabpanel" aria-labelledby="tab-weekday" tabindex="0">
       <table class="schedule" data-panel="weekday">
         <thead><tr><th>時間</th><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th></tr></thead>
         <tbody>
@@ -70,7 +71,9 @@
           <tr><td>20:30</td><td>陰瑜珈</td><td>陰瑜珈</td><td>流動</td><td>陰瑜珈</td><td>—</td></tr>
         </tbody>
       </table>
-      <table class="schedule" data-panel="weekend" hidden>
+    </div>
+    <div class="table-wrap" id="panel-weekend" role="tabpanel" aria-labelledby="tab-weekend" tabindex="0" hidden>
+      <table class="schedule" data-panel="weekend">
         <thead><tr><th>時間</th><th>六</th><th>日</th></tr></thead>
         <tbody>
           <tr><td>09:00</td><td>流動</td><td>哈達</td></tr>

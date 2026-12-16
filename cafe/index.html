@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <title>巷口森林咖啡 Alley Forest Café｜台北大安區巷弄咖啡廳</title>
 <meta name="description" content="巷口森林咖啡位於台北大安區巷弄，自家烘焙單品咖啡、手作甜點與早午餐，提供線上訂位。">
 <meta property="og:title" content="巷口森林咖啡 Alley Forest Café">
@@ -101,24 +102,47 @@
 
 <footer class="footer">
   <p>© 2026 巷口森林咖啡（示範作品，店家與地址皆為虛構）</p>
-  
 </footer>
 <aside class="demo-links" aria-label="作品集"><a href="../#work">← 回作品集</a><a data-track="demo_contact" href="../?demo=cafe#contact">我也想做類似網站 ↗</a></aside>
 <script src="../demo.js"></script>
 <script src="../analytics.js"></script>
 <script>
-const nav=document.querySelector('.nav'),burger=document.querySelector('.burger');
-burger.addEventListener('click',()=>burger.setAttribute('aria-expanded',nav.classList.toggle('open')));
-document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded',false)}));
-document.addEventListener('keydown',event=>{
-  if(event.key==='Escape' && nav.classList.contains('open')){burger.click();burger.focus()}
+const nav = document.querySelector('.nav');
+const burger = document.querySelector('.burger');
+const menu = document.getElementById('menu');
+const mobileNav = window.matchMedia('(max-width: 820px)');
+function setMenuOpen(open) {
+  open = mobileNav.matches && open;
+  if (!open && mobileNav.matches && menu.contains(document.activeElement)) burger.focus();
+  nav.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
+}
+burger.addEventListener('click', () => setMenuOpen(!nav.classList.contains('open')));
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenuOpen(false)));
+nav.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && mobileNav.matches && nav.classList.contains('open')) {
+    e.preventDefault();
+    setMenuOpen(false);
+    burger.focus();
+  }
 });
-const replies=[
- 'LINE 訂位預覽\n您好，想預約這週六 14:00，兩位，有靠窗的位子嗎？\n示範訊息未送出。',
- '電話訂位預覽\n實際網站會開啟撥號畫面。來電時請告訴我們日期、時間與人數。這裡不會撥號。',
- 'Instagram 私訊預覽\n您好，想詢問週日下午的包場方案，預計 15 位。\n示範訊息未送出。'
+mobileNav.addEventListener('change', () => {
+  const wasBurgerFocused = document.activeElement === burger;
+  setMenuOpen(false);
+  if (!mobileNav.matches && wasBurgerFocused) menu.querySelector('a').focus();
+});
+setMenuOpen(false);
+const replies = [
+  'LINE 訂位預覽\n您好，想預約這週六 14:00，兩位，有靠窗的位子嗎？\n示範訊息未送出。',
+  '電話訂位預覽\n實際網站會開啟撥號畫面。來電時請告訴我們日期、時間與人數。這裡不會撥號。',
+  'Instagram 私訊預覽\n您好，想詢問週日下午的包場方案，預計 15 位。\n示範訊息未送出。'
 ];
-document.querySelectorAll('.cbtn').forEach((b,i)=>b.onclick=()=>{document.querySelector('.demo-feedback').textContent=replies[i]});
+document.querySelectorAll('.cbtn').forEach((button, index) => {
+  button.addEventListener('click', () => {
+    document.querySelector('.demo-feedback').textContent = replies[index];
+  });
+});
 </script>
 </body>
 </html>
