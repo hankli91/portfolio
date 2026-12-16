@@ -122,8 +122,11 @@ a.work:hover .shot img{transform:scale(1.04)}
 .about .kicker{color:#235fbf}
 .about h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.4;margin:.35rem 0 1.15rem;color:var(--navy);text-wrap:balance}
 .about h2 span{display:inline-block;color:#235fbf}
+.about-copy{font-size:clamp(1rem,1.58vw,1.1rem)}
 .about-copy p{margin:0 0 .9rem;color:#3e4658;line-height:1.85;text-wrap:pretty}
-.about-copy p:last-child{margin:1.2rem 0 0;padding-left:14px;border-left:3px solid var(--blue);color:var(--navy);font-weight:700}
+.about-copy p:last-child{margin-bottom:0}
+.about-copy .about-question{text-wrap:balance;margin:1.15rem 0;padding-left:14px;border-left:3px solid var(--blue);color:var(--navy);font-weight:700}
+.about-question span{white-space:nowrap}
 .timeline{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 26px 4px}
 .timeline dl{margin:0 0 18px}
 .timeline dl>div{position:relative;padding:0 0 16px 24px}
@@ -133,11 +136,13 @@ a.work:hover .shot img{transform:scale(1.04)}
 .timeline dt::before{content:"";position:absolute;top:6px;left:0;width:10px;height:10px;box-sizing:border-box;border-radius:50%;border:2px solid var(--blue);background:white}
 .timeline dl>div:first-child dt::before{background:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
 .timeline dd{margin:0;color:var(--muted);font-size:.9rem}
+.timeline dd+dd{margin-top:8px}
 .timeline strong{display:block;color:var(--navy);font-size:1rem}
 .timeline details{border-top:1px solid var(--line)}
 .timeline summary{padding:12px 0;color:#235fbf;font-size:.9rem;font-weight:500;cursor:pointer}
 .timeline summary:hover{text-decoration:underline}
 .timeline summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.timeline details p{margin:0 0 6px;font-size:.92rem;font-weight:500}
 .timeline ul{margin:0 0 15px;padding-left:1.25rem;color:#3e4658;font-size:.9rem}
 @media (max-width:960px){
   .about{gap:24px}
@@ -398,11 +403,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap about">
     <div class="about-copy">
       <span class="kicker">About</span>
-      <h2 id="about-title">我是工程師，<span>也開過餐飲店</span></h2>
-      <p>開店時，我得備料、出餐、接外送訂單，還要抽空回客人的訊息。我知道，尖峰時段能少一個步驟，對店裡就差很多。</p>
-      <p>現在做客製化系統，我會先了解您平常怎麼接單、怎麼回覆客人，找出最花時間的那一步。</p>
-      <p>例如，客人常問價錢，我會建議先把菜單和價格放在首頁。如果您得反覆確認品項和取餐時間，再考慮加上線上點餐功能。</p>
-      <p>把預算花在真正能幫您省事的地方。</p>
+      <h2 id="about-title">我是工程師，<span>也開過店。</span></h2>
+      <p>自己開餐飲店時，我得一邊備料、出餐，一邊接外送訂單、回訊息。民宿剛起步時，我也幫忙處理訂房、房務、接待和帳務。</p>
+      <p class="about-question">所以，當您說「我想做個預約系統」，<span>我會先問：</span>「平常跟客人來回確認最多次的是什麼？」</p>
+      <p>如果大家常問價錢，先把價目放在首頁，可能就夠了。如果每筆預約都得來回幾次才能敲定時間，就值得讓客人直接在線上選時段。</p>
     </div>
     <div class="timeline">
       <dl>
@@ -411,20 +415,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <dd><strong>網路科技公司 FAE 技術工程師</strong>客製化系統、需求釐清、專案導入</dd>
         </div>
         <div>
-          <dt>創業經歷</dt>
-          <dd><strong>餐飲店經營</strong>門市營運、外送平台管理、社群行銷</dd>
+          <dt>營運經驗</dt>
+          <dd><strong>餐飲店創業與經營</strong>門市營運、外送平台、社群行銷</dd>
+          <dd><strong>民宿草創期營運</strong>Booking.com、Agoda、房務、接待與帳務</dd>
         </div>
         <div>
           <dt>過往經歷</dt>
           <dd><strong>台灣美光 自動化工程師</strong>產線自動化設備、MES 系統優化</dd>
         </div>
         <div>
-          <dt>學歷</dt>
-          <dd><strong>國立屏東大學 電腦與通訊系</strong></dd>
+          <dt>海外經歷</dt>
+          <dd><strong>澳洲生活與工作 2 年</strong></dd>
         </div>
       </dl>
       <details>
-        <summary>查看專業證照</summary>
+        <summary>查看學歷與專業證照</summary>
+        <p>國立屏東大學 電腦與通訊系</p>
         <ul>
           <li>丙級網頁設計</li>
           <li>丙級網路架設</li>
