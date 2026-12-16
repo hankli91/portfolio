@@ -117,19 +117,36 @@ a.work:hover .shot img{transform:scale(1.04)}
 .step p{margin:0;color:var(--muted);font-size:.92rem}
 
 /* about */
-.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
-.about{grid-template-columns:1.1fr .9fr}
-.timeline{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 26px}
-.timeline>div:not(.creds){padding:18px 0;border-bottom:1px solid var(--line)}
-.timeline>div:nth-last-child(2){border-bottom:0}
-.timeline span.en{font-size:.72rem;font-weight:700;letter-spacing:.18em;color:var(--blue)}
-.timeline strong{display:block;font-size:1rem;margin-top:2px}
-.timeline p{margin:0;color:var(--muted);font-size:.88rem}
-.timeline .creds{padding:4px 0 20px;margin-top:0}
-.about h2{margin-top:.3rem}
-.about p{color:#3e4658}
-.creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.creds span{background:var(--blue-soft);color:#1f4fae;font-size:.82rem;font-weight:500;padding:.25rem .75rem;border-radius:999px}
+#about{scroll-margin-top:84px}
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.about .kicker{color:#235fbf}
+.about h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.4;margin:.35rem 0 1.15rem;color:var(--navy);text-wrap:balance}
+.about h2 span{display:inline-block;color:#235fbf}
+.about-copy p{margin:0 0 .9rem;color:#3e4658;line-height:1.85;text-wrap:pretty}
+.about-copy p:last-child{margin:1.2rem 0 0;padding-left:14px;border-left:3px solid var(--blue);color:var(--navy);font-weight:700}
+.timeline{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 26px 4px}
+.timeline dl{margin:0 0 18px}
+.timeline dl>div{position:relative;padding:0 0 16px 24px}
+.timeline dl>div:last-child{padding-bottom:0}
+.timeline dl>div:not(:last-child)::before{content:"";position:absolute;left:4px;top:11px;bottom:-11px;width:2px;background:#dbe6f8}
+.timeline dt{font-size:.75rem;line-height:22px;color:#235fbf;font-weight:700;letter-spacing:.12em}
+.timeline dt::before{content:"";position:absolute;top:6px;left:0;width:10px;height:10px;box-sizing:border-box;border-radius:50%;border:2px solid var(--blue);background:white}
+.timeline dl>div:first-child dt::before{background:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
+.timeline dd{margin:0;color:var(--muted);font-size:.9rem}
+.timeline strong{display:block;color:var(--navy);font-size:1rem}
+.timeline details{border-top:1px solid var(--line)}
+.timeline summary{padding:12px 0;color:#235fbf;font-size:.9rem;font-weight:500;cursor:pointer}
+.timeline summary:hover{text-decoration:underline}
+.timeline summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.timeline ul{margin:0 0 15px;padding-left:1.25rem;color:#3e4658;font-size:.9rem}
+@media (max-width:960px){
+  .about{gap:24px}
+}
+@media (max-width:600px){
+  .timeline{padding:18px 18px 3px}
+  .timeline dl>div{padding-left:20px;padding-bottom:12px}
+  .about h2{font-size:clamp(1.375rem,6.3vw,1.625rem)}
+}
 
 /* contact */
 .contact{background:var(--navy);color:#fff;border-radius:28px;padding:56px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;background-image:radial-gradient(600px 300px at 100% 0,rgba(47,123,246,.35),transparent 60%)}
@@ -377,19 +394,44 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="block" id="about" style="padding-top:0">
+<section class="block" id="about" style="padding-top:0" aria-labelledby="about-title">
   <div class="wrap about">
-    <div>
+    <div class="about-copy">
       <span class="kicker">About</span>
-      <h2>懂技術，也懂溝通</h2>
-      <p>國立屏東大學電腦與通訊系畢業，6 年以上科技業經驗。現任網路科技公司 FAE 技術工程師，負責客製化系統專案從需求確認、規格、時程到上線，也處理 API 測試、SQL 資料與版本流程。曾任台灣美光自動化工程師，負責產線自動化設備與 MES 系統優化。</p>
-      <p>做過大公司的系統，更知道小店家要的是什麼：好用、好維護、不浪費錢。</p>
+      <h2 id="about-title">我是工程師，<span>也開過餐飲店</span></h2>
+      <p>開店時，我得備料、出餐、接外送訂單，還要抽空回客人的訊息。我知道，尖峰時段能少一個步驟，對店裡就差很多。</p>
+      <p>現在做客製化系統，我會先了解您平常怎麼接單、怎麼回覆客人，找出最花時間的那一步。</p>
+      <p>例如，客人常問價錢，我會建議先把菜單和價格放在首頁。如果您得反覆確認品項和取餐時間，再考慮加上線上點餐功能。</p>
+      <p>把預算花在真正能幫您省事的地方。</p>
     </div>
     <div class="timeline">
-      <div><span class="en">NOW</span><strong>網路科技公司 FAE 技術工程師</strong><p>客製化系統專案、API 測試、SQL、版本流程</p></div>
-      <div><span class="en">BEFORE</span><strong>台灣美光 自動化工程師</strong><p>產線自動化設備、MES 系統優化</p></div>
-      <div><span class="en">EDU</span><strong>國立屏東大學 電腦與通訊系</strong><p>丙級網頁設計、網路架設等證照</p></div>
-      <div class="creds"><span>丙級網頁設計</span><span>丙級網路架設</span><span>乙級電腦硬體裝修</span><span>Red Hat 認證工程師</span></div>
+      <dl>
+        <div>
+          <dt>現職</dt>
+          <dd><strong>網路科技公司 FAE 技術工程師</strong>客製化系統、需求釐清、專案導入</dd>
+        </div>
+        <div>
+          <dt>創業經歷</dt>
+          <dd><strong>餐飲店經營</strong>門市營運、外送平台管理、社群行銷</dd>
+        </div>
+        <div>
+          <dt>過往經歷</dt>
+          <dd><strong>台灣美光 自動化工程師</strong>產線自動化設備、MES 系統優化</dd>
+        </div>
+        <div>
+          <dt>學歷</dt>
+          <dd><strong>國立屏東大學 電腦與通訊系</strong></dd>
+        </div>
+      </dl>
+      <details>
+        <summary>查看專業證照</summary>
+        <ul>
+          <li>丙級網頁設計</li>
+          <li>丙級網路架設</li>
+          <li>乙級電腦硬體裝修</li>
+          <li>Red Hat 認證工程師</li>
+        </ul>
+      </details>
     </div>
   </div>
 </section>
