@@ -52,6 +52,8 @@ a{color:var(--blue)}
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:2rem 0}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.table-wrap{border-right:0;border-bottom:1px solid var(--line)}}
 </style>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../demo.css">
 </head>
 <body>
 <header><div class="wrap">
@@ -78,7 +80,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:2rem 0}
       <div class="sheet-bar"><span class="icon"></span><strong>匯率紀錄</strong><span style="color:var(--muted)">— Google 試算表（示意畫面）</span></div>
       <div class="controls">
         <label>幣別 <select id="cur"><option value="USD">USD 美金</option><option value="JPY">JPY 日圓</option></select></label>
-        <label>目標價（即期賣出 ≤）<input id="target" type="number" step="0.001"></label>
+        <label>目標價（即期賣出 ≤）<input id="target" type="number" min="0" step="0.001"></label>
       </div>
       <div class="grid">
         <div class="table-wrap"><table><thead><tr><th>日期</th><th>現金買入</th><th>現金賣出</th><th>即期買入</th><th>即期賣出</th></tr></thead><tbody id="rows"></tbody></table></div>
@@ -109,7 +111,9 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:2rem 0}
     </div>
   </section>
 </main>
-<footer>示範作品・<a href="../">回作品集</a></footer>
+<footer>匯率工具示範・資料為模擬</footer>
+<aside class="demo-links" aria-label="作品集"><a href="../#work">← 回作品集</a><a data-track="demo_contact" href="../?demo=rate-tracker#contact">我也想做類似工具 ↗</a></aside>
+<script src="../analytics.js"></script>
 
 <script>
 // 模擬 30 天資料（固定亂數種子，每次結果相同）
@@ -130,7 +134,7 @@ function gen(code){
 const $=id=>document.getElementById(id);
 const defaultTarget=c=>{const v=gen(c).map(r=>r.ss).sort((a,b)=>a-b);return v[Math.floor(v.length*.25)]};
 function render(){
-  const code=$('cur').value,data=gen(code),t=parseFloat($('target').value);
+  const code=$('cur').value,data=gen(code),t=$('target').validity.valid && +$('target').value>0 ? +$('target').value : NaN;
   $('rows').innerHTML=data.slice().reverse().map(r=>`<tr class="${r.ss<=t?'hit':''}"><td>${r.date}</td><td>${r.cb}</td><td>${r.cs}</td><td>${r.sb}</td><td>${r.ss}</td></tr>`).join('');
   const vals=data.map(r=>r.ss),lo=Math.min(...vals,t||Infinity),hi=Math.max(...vals,t||-Infinity),pad=(hi-lo)*.15||.01;
   const X=i=>30+i*(360/(data.length-1)),Y=v=>200-((v-(lo-pad))/((hi+pad)-(lo-pad)))*180;
@@ -142,18 +146,18 @@ function render(){
   $('chart').innerHTML=svg;
   const last=data.at(-1),hits=data.filter(r=>r.ss<=t).length,a=$('alert');
   a.className='alert'+(last.ss<=t?' on':'');
-  a.textContent=isNaN(t)?'輸入目標價看看通知效果':last.ss<=t
-    ?`📧 今日 ${code} 即期賣出 ${last.ss} ≤ 目標 ${t}，系統會自動寄出通知信。（近 30 天共 ${hits} 天達標）`
+  a.textContent=isNaN(t)?'請輸入正數，美金最多 3 位小數，日圓最多 4 位。':last.ss<=t
+    ?`📧 今日 ${code} 即期賣出 ${last.ss} ≤ 目標 ${t}，達標示範，未實際寄信。（近 30 天共 ${hits} 天達標）`
     :`今日 ${code} 即期賣出 ${last.ss}，尚未到目標 ${t}。近 30 天有 ${hits} 天達標。`;
 }
-$('cur').addEventListener('change',()=>{$('target').value=defaultTarget($('cur').value);render()});
+$('cur').addEventListener('change',()=>{$('target').step=$('cur').value==='JPY'?'0.0001':'0.001';$('target').value=defaultTarget($('cur').value);render()});
 $('target').addEventListener('input',render);
 $('target').value=defaultTarget('USD');render();
 
 const cache={};
 async function show(src){
   document.querySelectorAll('.code-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.src===src));
-  try{cache[src]??=await (await fetch(src)).text();$('code').textContent=cache[src];}
+  try{if(!cache[src]){const r=await fetch(src);if(!r.ok)throw Error();cache[src]=await r.text()}if(document.querySelector('.code-tabs .active').dataset.src!==src)return;$('code').textContent=cache[src];}
   catch{$('code').textContent=`請直接開啟 ${src} 檔案查看。`;}
 }
 document.querySelectorAll('.code-tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.src)));

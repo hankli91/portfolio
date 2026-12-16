@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>潮間小屋｜海邊的兩間房・民宿示範網站</title>
+<meta name="description" content="比較雙人房、四人房，逐晚試算海邊小屋房價。虛構旅宿示範。">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173f42;--paper:#f9f7f0;--ocean:#165351}
+body{margin:0;background:var(--paper);font:16px/1.8 system-ui,sans-serif;color:var(--ink)}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1080px,90%);margin:auto}
+h1,h2,h3,.brand{font-family:Georgia,"Noto Serif TC","PMingLiU",serif;margin:0;line-height:1.38;letter-spacing:.045em}
+nav{padding:18px 0;display:flex;align-items:center;gap:24px}
+.brand{font-size:1.45rem;font-weight:bold;margin-right:auto}
+nav a{font-size:.91rem}
+.hero{position:relative;color:white;min-height:clamp(440px,70vh,690px);display:flex;align-items:flex-end;background:linear-gradient(0deg,#0c302fe8,transparent 94%),url("https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=1680&q=82") center 55%/cover,#215356}
+.hero .wrap{margin:0 auto 0;padding-block:74px}
+h1{font-size:clamp(2.2rem,5vw,4.4rem);margin-top:.6rem}
+h2{font-size:clamp(1.7rem,3.5vw,2.55rem);margin:.35rem 0 1.5rem}
+h3{font-size:1.45rem;margin:1rem 0 .2rem}
+p{margin:.4rem 0 1.3rem}
+small{display:block;letter-spacing:.2em;font-size:.76rem;font-weight:650}
+.btn{display:inline-block;padding:12px 24px;background:var(--ocean);color:white;border:none;font:inherit;border-radius:5px;cursor:pointer}
+.hero .btn{background:#ffedc6;color:#143b3b;font-weight:600;margin-top:10px}
+.btn:hover{box-shadow:0 4px 12px #102c2830}
+section.wrap{padding:68px 0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
+img{width:100%;aspect-ratio:1.65;object-fit:cover;display:block;border-radius:6px}
+#ask{background:#e3eeeb;padding:68px 0}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;background:white;border-radius:10px;padding:26px}
+label{font-size:.94rem;min-width:0}
+select,input{width:100%;min-width:0;max-width:100%;background:#fff;padding:10px;border-radius:5px;border:1px solid #99aaa6;font:inherit;font-size:1rem;color:inherit;min-height:48px}
+output,#reply,.wide{grid-column:1/-1}
+output{padding-top:14px;border-top:1px solid #a2bab1;white-space:pre-line;font-weight:600}
+#reply:not(:empty){padding:12px 16px;background:#f4f2e9;border-radius:6px}
+details{border-top:1px solid #cbd7d3;padding:16px 0}
+summary{cursor:pointer;font-weight:600}
+footer{text-align:center;font-size:.84rem;background:var(--ink);color:white;padding:22px 5%}
+@media(max-width:740px){.pair{grid-template-columns:1fr}nav{gap:14px}.brand{font-size:1.2rem}.hero .wrap{padding:48px 0}section.wrap,#ask{padding:42px 0}form{padding:18px;gap:12px}nav a{font-size:.84rem}}
+@media(max-width:430px){form{grid-template-columns:1fr}.hero{min-height:430px}}
+</style>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../demo.css">
+</head>
+<body>
+<nav class="wrap"><a class="brand" href="#top">潮間小屋</a><a href="#rooms">房型</a><a href="#info">須知</a><a href="#ask">試算房價</a></nav>
+<main id="top">
+<header class="hero"><div class="wrap"><small>TIDELINE · 民宿示範</small><h1>退潮後的海邊，<br>慢慢住一晚。</h1><p>兩間客房，一座安靜的小旅宿。</p><a class="btn" href="#rooms">挑一間房 ↓</a></div></header>
+<section id="rooms" class="wrap">
+  <small>01 / ROOMS</small><h2>這趟，和誰一起來？</h2>
+  <div class="pair">
+  <article><img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800&q=78" alt="海風雙人房示意照" loading="lazy"><h3>海風雙人房</h3>最多 2 人<p>平日 NT$2,800・假日 NT$3,600</p><a class="btn" data-room="2" href="#ask">試算雙人房</a></article>
+  <article><img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=78" alt="潮汐四人房示意照" loading="lazy"><h3>潮汐四人房</h3>最多 4 人<p>平日 NT$4,200・假日 NT$5,400</p><a class="btn" data-room="4" href="#ask">試算四人房</a></article>
+  </div>
+</section>
+<section id="ask"><div class="pair wrap">
+  <div><small>02 / STAY</small><h2>看看這幾晚的房價</h2>
+  <p>週日至週四採平日價，週五、週六採假日價，連住逐晚計算。每房每晚含稅，不含早餐。</p>
+  <p>本頁為虛構示範，僅按星期試算，不另計連假。房價和照片僅供展示，無法查詢空房或保留房間。</p></div>
+  <form id="stay">
+    <label class="wide">房型<select id="room"><option value="2">海風雙人房</option><option value="4">潮汐四人房</option></select></label>
+    <label class="wide">入住日期<input id="arrival" type="date" required></label>
+    <label>入住晚數<input id="nights" type="number" min="1" max="30" value="1" required></label>
+    <label>總人數（含孩童）<input id="guests" type="number" min="1" max="2" value="2" required></label>
+    <output id="cost" aria-live="polite"></output>
+    <button class="btn wide" disabled>預覽模擬詢問</button>
+    <div role="status" id="reply"></div>
+  </form>
+</div></section>
+<section id="info" class="wrap pair">
+  <div><small>03 / ARRIVAL</small><h2>入住前的小提醒</h2><p>入住時間 15:00–21:00，退房時間上午 11:00 前。若較晚抵達，記得提前詢問。</p></div>
+  <div><details><summary>週五入住一晚，怎麼算？</summary><p>週五當晚採假日價。入住雙人房為 NT$3,600，四人房為 NT$5,400。</p></details><details><summary>兩位大人帶一位小孩，要選哪間？</summary><p>請選潮汐四人房，兒童也計入入住人數。</p></details></div>
+</section>
+</main>
+<footer>© 2026 潮間小屋・虛構示範旅宿</footer>
+<aside class="demo-links" aria-label="作品集"><a href="../#work">← 回作品集</a><a data-track="demo_contact" href="../?demo=stay#contact">我也想做類似網站 ↗</a></aside>
+<script src="../analytics.js"></script>
+<script>
+const get = id => document.getElementById(id);
+const room=get('room'), date=get('arrival'), nights=get('nights'), guests=get('guests');
+const cost=get('cost'), reply=get('reply'), form=get('stay');
+const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date());
+date.min=date.value=today;
+function calculate(){
+  guests.max=room.value;
+  reply.textContent='';
+  if (!form.checkValidity()){
+    cost.textContent=guests.validity.rangeOverflow?'已超過房型人數上限，請調整人數或選擇四人房。':'請選擇有效的日期、人數及 1–30 晚。';
+    return;
+  }
+  const [normal,holiday]=room.value==='2'?[2800,3600]:[4200,5400];
+  let weekends=0;
+  const first=date.valueAsDate.getUTCDay();
+  for(let i=0;i<nights.valueAsNumber;i++) if((first+i)%7>=5) weekends++;
+  const days=nights.valueAsNumber-weekends;
+  const amount=days*normal+weekends*holiday;
+  cost.textContent='平日 '+days+' 晚・假日 '+weekends+' 晚\n示範試算 NT$'+amount.toLocaleString('en-US');
+}
+document.querySelectorAll('[data-room]').forEach(a=>a.onclick=()=>{room.value=a.dataset.room;calculate()});
+form.oninput=calculate;
+form.onsubmit=e=>{
+  e.preventDefault();calculate();
+  if(form.checkValidity()) reply.textContent='您好，想詢問 '+date.value+' 入住'+room.selectedOptions[0].text+'，共 '+guests.value+' 人、'+nights.value+' 晚，請問有空房嗎？（僅供預覽，未送出。）';
+};
+form.querySelector('button').disabled=false;
+calculate();
+</script>
+</body>
+</html>
