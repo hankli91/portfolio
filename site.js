@@ -24,7 +24,14 @@
   matchMedia('(max-width:1050px)').addEventListener('change',()=>setMenu(false));
   const floating = document.querySelector('.float-line');
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => { floating.hidden = entry.isIntersecting; }).observe(byId('contact'));
+    // Hide the floating LINE button while the hero buttons or the contact section are on screen.
+    const visible = new Set();
+    const watch = new IntersectionObserver(entries => {
+      for (const entry of entries) visible[entry.isIntersecting ? 'add' : 'delete'](entry.target);
+      floating.hidden = visible.size > 0;
+    });
+    watch.observe(document.querySelector('.hero .ctas'));
+    watch.observe(byId('contact'));
   }
   const email = document.querySelector('[data-track=email]');
   const base = email.getAttribute('href');
@@ -34,9 +41,25 @@
     ctx.hidden = !body;
     email.href = base + (body ? '?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body) : '');
   }
-  const demos = {cafe:'巷口森林咖啡',studio:'光合瑜珈',stay:'潮間小屋','rate-tracker':'匯率自動記錄'};
+  const demos = {
+    cafe:t('巷口森林咖啡','Alley Forest Café'),
+    studio:t('光合瑜珈','Lumen Yoga'),
+    stay:t('潮間小屋','Tideline Cottage'),
+    'rate-tracker':t('匯率自動記錄','Exchange rate log + price alerts')
+  };
   const key = new URLSearchParams(location.search).get('demo');
-  if (Object.hasOwn(demos,key)) setContext('作品詢問：'+demos[key], '我想了解類似「'+demos[key]+'」的專案。');
+  if (Object.hasOwn(demos,key)) setContext(
+    t('作品詢問：','Project inquiry: ')+demos[key],
+    t('我想了解類似「'+demos[key]+'」的專案。','I’d like to discuss a project similar to “'+demos[key]+'”.')
+  );
+  // Keep the demo context and current section when switching between the Chinese and English pages.
+  const language = document.querySelector('.nav .language');
+  if (language) language.addEventListener('click',()=>{
+    const target = language.getAttribute('href').split(/[?#]/)[0];
+    const query = Object.hasOwn(demos,key) ? '?demo='+key : '';
+    const hash = /^#[\w-]+$/.test(location.hash) && byId(location.hash.slice(1)) ? location.hash : '';
+    language.href = target + query + hash;
+  });
   const money = value => 'NT$'+value.toLocaleString('en-US');
   const site = byId('sitePlan'), plan = byId('socialPlan'), months = byId('months');
   const pages = byId('pages'), multi = byId('multi'), early = byId('early');

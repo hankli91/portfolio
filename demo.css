@@ -6,3 +6,4 @@
 .demo-feedback:empty{display:none}
 @media(max-width:820px){.nav:not(.open) #menu{visibility:hidden}.nav.open #menu{overflow:auto!important;max-height:calc(100dvh - 78px)!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+.demo-links span{color:#56657d;font-weight:500}
