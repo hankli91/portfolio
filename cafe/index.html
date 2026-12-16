@@ -13,6 +13,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../demo.css">
 </head>
 <body>
 <header class="nav">
@@ -87,23 +89,36 @@
 
   <section id="contact" class="section contact">
     <h2>訂位與聯絡</h2>
-    <p>4 人以上建議提前訂位，包場或甜點訂製請私訊 LINE。</p>
+    <p>點選聯絡方式，體驗訂位流程。這是示範，不會撥號或傳送訊息。</p>
     <div class="contact-btns">
-      <a class="cbtn line" href="#" aria-label="加入 LINE 官方帳號訂位">LINE 訂位</a>
-      <a class="cbtn phone" href="tel:0200000000">來電 02-0000-0000</a>
-      <a class="cbtn ig" href="#" aria-label="Instagram">Instagram</a>
+      <button class="cbtn line" type="button">LINE 訂位</button>
+      <button class="cbtn phone" type="button">電話訂位</button>
+      <button class="cbtn ig" type="button">Instagram 私訊</button>
     </div>
+    <div class="demo-feedback" role="status"></div>
   </section>
 </main>
 
 <footer class="footer">
   <p>© 2026 巷口森林咖啡（示範作品，店家與地址皆為虛構）</p>
-  <p><a href="../">← 回作品集</a></p>
+  
 </footer>
+<aside class="demo-links" aria-label="作品集"><a href="../#work">← 回作品集</a><a data-track="demo_contact" href="../?demo=cafe#contact">我也想做類似網站 ↗</a></aside>
+<script src="../demo.js"></script>
+<script src="../analytics.js"></script>
 <script>
 const nav=document.querySelector('.nav'),burger=document.querySelector('.burger');
 burger.addEventListener('click',()=>burger.setAttribute('aria-expanded',nav.classList.toggle('open')));
 document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded',false)}));
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && nav.classList.contains('open')){burger.click();burger.focus()}
+});
+const replies=[
+ 'LINE 訂位預覽\n您好，想預約這週六 14:00，兩位，有靠窗的位子嗎？\n示範訊息未送出。',
+ '電話訂位預覽\n實際網站會開啟撥號畫面。來電時請告訴我們日期、時間與人數。這裡不會撥號。',
+ 'Instagram 私訊預覽\n您好，想詢問週日下午的包場方案，預計 15 位。\n示範訊息未送出。'
+];
+document.querySelectorAll('.cbtn').forEach((b,i)=>b.onclick=()=>{document.querySelector('.demo-feedback').textContent=replies[i]});
 </script>
 </body>
 </html>

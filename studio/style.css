@@ -81,3 +81,8 @@ details p{color:var(--muted);margin:.6rem 0 0}
   .booking{grid-template-columns:1fr;padding:1.4rem}
   .featured{transform:none}
 }
+
+.booking label,.booking>*{min-width:0}
+.booking input,.booking select,.booking textarea{max-width:100%;min-width:0;font-size:1rem}
+.booking label[hidden]{display:none}
+.booking .demo-note{margin:0}
