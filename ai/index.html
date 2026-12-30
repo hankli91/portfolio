@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="format-detection" content="telephone=no,email=no,address=no"><title>Hank Builds AI｜企業流程自助示範｜私人新版</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:18px}body{margin:0;color:#192b48;font:16px/1.75 system-ui,'Noto Sans CJK TC','Microsoft JhengHei',sans-serif;background:#f2f6fc;overflow-wrap:anywhere}a{color:inherit;text-decoration:none}h1,h2,h3,p,blockquote{margin:0}h1,h2,h3{line-height:1.38;letter-spacing:-.035em;text-wrap:balance}button{font:inherit;cursor:pointer;border:0}button,a,summary{touch-action:manipulation}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #2883ff;outline-offset:4px}p{color:#435873}small,.note{font-size:13px;color:#56708d}.wrap{max-width:940px;margin:auto;padding-inline:clamp(18px,5vw,42px)}header{background:radial-gradient(90% 120% at 105% -10%,#2458ad,transparent 85%),#192743;color:#fff;position:relative;overflow:hidden}nav,.line,.stats,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font:bold 18px/1.1 Arial,sans-serif;letter-spacing:-.5px}.brand b{color:#79bdff}.mark{width:22px;height:22px;border-radius:7px;position:relative;background:#347fff;display:block;flex:none}.mark:after{content:'';inset:-5px -5px 5px 5px;position:absolute;border:2px solid white;border-radius:6px}nav{padding-block:25px 22px;border-bottom:1px solid #ffffff2b}nav small{color:#d7e8ff;font-size:12px}header .wrap{position:relative;z-index:1}.mesh{position:absolute;right:-105px;top:128px;opacity:.42;width:330px;transform:rotate(-7deg)}.hero{padding:40px 0 42px;max-width:680px}.over{color:#2465c6;font-weight:700;font-size:13px;letter-spacing:.09em;margin-bottom:10px}header .over{color:#80decd}h1{font-size:clamp(31px,7.8vw,56px);line-height:1.33;margin-bottom:16px}h1 span{color:#94caff}.hero p{font-size:clamp(15px,3.7vw,18px);color:#e0ecfe;max-width:510px}
+html{color-scheme:light}body{line-height:1.65;background:#f0f5fc}
+.wrap{max-width:970px;padding-inline:clamp(16px,4.8vw,36px)}
+nav{padding-block:21px 18px}.brand{font-size:17px}.mesh{top:5%;right:-90px;opacity:.36}
+.hero{padding:25px 0 27px;max-width:680px}.hero p{font-size:15px;max-width:590px}
+h1{font-size:clamp(26px,6.9vw,40px);margin-bottom:10px}
+.over{margin-bottom:7px}.topline{font-size:13px;color:#43556b;margin:7px 0 0}
+fieldset{padding:0;margin:0;border:0;min-width:0}
+legend,.hd{display:block;font-size:14px;color:#1f59b8;font-weight:700;padding:0;margin-bottom:10px;letter-spacing:.015em}
+.selector{padding:20px 0 16px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+label{position:relative;cursor:pointer;display:flex;min-height:46px;align-items:center;justify-content:center;gap:4px;text-align:center;border-radius:12px;border:1px solid #c5d8f4;background:#fff;font-weight:600;color:#254576;line-height:1.4;font-size:14px;padding:9px 1px;touch-action:manipulation}
+.choices label{flex-direction:column;padding:11px 2px}
+.choices label span{font:600 12px Arial;opacity:.85}
+label:has(:checked){background:#e5efff;color:#174ca3;box-shadow:inset 0 0 0 1px #2666da;border-color:#2666da}
+.choices label:has(:checked){background:#205bc4;color:#fff;border-color:#205bc4;box-shadow:0 5px 12px #163f8624}
+label:has(:focus-visible){outline:3px solid #2d69d7;outline-offset:2px}
+input{position:absolute;opacity:0;inset:0;height:100%;width:100%;margin:0;cursor:pointer}
+.view{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.panel{padding:clamp(15px,3.9vw,22px);background:white;border-radius:20px;border:1px solid #d3e0f4;min-width:0}
+.kicker{color:#445e83;font-size:13px;font-weight:600}h2{font-size:clamp(20px,5vw,24px);margin:6px 0 9px}
+.panel>p{font-size:15px}.test{margin:16px 0 12px}.test legend{margin-bottom:7px;font-size:13px}
+.variants{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.out{background:linear-gradient(128deg,#1d385d,#15243f);color:#f5f9ff;padding:15px 16px 17px;border-radius:14px}
+.cap{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#cce4ff;font-weight:bold;margin-bottom:7px;letter-spacing:.05em}
+.cap b{color:var(--tone)}
+.pair{padding:7px 0;font-size:14px;border-bottom:1px solid #c6e1ff38;font-variant-numeric:tabular-nums}
+.out h3{font-size:21px;color:var(--tone);margin:13px 0 5px}
+.out p{color:#e5eeff;font-size:15px}
+.spec{margin-top:14px;font-size:14px}.spec b{display:block;color:#2357a7;margin-bottom:4px}
+blockquote{padding:14px 15px 15px;background:#f0f6ff;color:#162e53;border-left:3px solid #4382ee;border-radius:3px 12px 12px 3px;user-select:text;-webkit-user-select:text;margin-top:12px;line-height:1.75;font-size:16px}
+#copy{background:#1b59cb;width:100%;border-radius:13px;color:white;padding:13px 8px;font-size:16px;font-weight:bold;margin:15px 0 2px}
+#copy:hover{background:#1949a3}#copy:active{transform:translateY(1px)}
+#status{font-size:13px;color:#355981;margin:7px 0 0}
+address{font-style:normal;font-weight:bold;font-size:16px;margin:14px 0 3px}
+.small{font-size:13px;color:#495f81}
+.sep{border-top:1px solid #d5e0f1;margin:17px 0;padding-top:15px}
+.sep h3{font-size:17px;margin-bottom:9px}
+ol{counter-reset:step;margin:0;list-style:none;padding:0}
+li{display:grid;grid-template-columns:24px 1fr;gap:8px;color:#344c6c;font-size:14px;margin-top:10px}
+li:before{counter-increment:step;content:counter(step);display:block;border-radius:50%;background:#e4efff;color:#2254a4;font:700 13px/23px Arial;text-align:center;height:23px}
+li b{color:#192f4c}.warning{font-size:13px!important;border-radius:10px;padding:12px 13px;color:#694718!important;background:#fff6df}footer{padding-block:18px 28px;font-size:12px;color:#516786}
+#copy,.js-only{display:none}.enhanced #copy{display:block}
+article[hidden],.result[hidden],blockquote[hidden]{display:none}
+@media(max-width:740px){.view{grid-template-columns:minmax(0,1fr);gap:14px}.hero{padding-block:19px 21px}.hero p{font-size:14px}nav{padding-block:19px 15px}.selector{padding-block:17px 14px}.mesh{right:-170px}.wrap{max-width:540px}}
+@media(max-width:350px){.brand{font-size:15px;gap:8px}.mark{width:18px;height:18px}.wrap{padding-inline:12px}nav small{font-size:11px}.choices{gap:5px}.panel{padding:13px}label{font-size:13px}.out{padding:12px}.pair{font-size:13px}h1{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+@supports selector(body:has(input:checked)){
+body:not(.enhanced):has([name="case"][value="0"]:checked) article:not(:nth-child(1)){display:none}
+body:not(.enhanced):has([name="case"][value="0"]:checked):has([name="state0"][value="0"]:checked) .result:not(:nth-child(1)), body:not(.enhanced):has([name="case"][value="0"]:checked):has([name="state0"][value="0"]:checked) blockquote:not(:nth-child(1)){display:none}
+body:not(.enhanced):has([name="case"][value="0"]:checked):has([name="state0"][value="1"]:checked) .result:not(:nth-child(2)), body:not(.enhanced):has([name="case"][value="0"]:checked):has([name="state0"][value="1"]:checked) blockquote:not(:nth-child(2)){display:none}
+body:not(.enhanced):has([name="case"][value="0"]:checked):has([name="state0"][value="2"]:checked) .result:not(:nth-child(3)), body:not(.enhanced):has([name="case"][value="0"]:checked):has([name="state0"][value="2"]:checked) blockquote:not(:nth-child(3)){display:none}
+body:not(.enhanced):has([name="case"][value="0"]:checked):has([name="state0"][value="3"]:checked) .result:not(:nth-child(4)), body:not(.enhanced):has([name="case"][value="0"]:checked):has([name="state0"][value="3"]:checked) blockquote:not(:nth-child(4)){display:none}
+body:not(.enhanced):has([name="case"][value="1"]:checked) article:not(:nth-child(2)){display:none}
+body:not(.enhanced):has([name="case"][value="1"]:checked):has([name="state1"][value="0"]:checked) .result:not(:nth-child(1)), body:not(.enhanced):has([name="case"][value="1"]:checked):has([name="state1"][value="0"]:checked) blockquote:not(:nth-child(5)){display:none}
+body:not(.enhanced):has([name="case"][value="1"]:checked):has([name="state1"][value="1"]:checked) .result:not(:nth-child(2)), body:not(.enhanced):has([name="case"][value="1"]:checked):has([name="state1"][value="1"]:checked) blockquote:not(:nth-child(6)){display:none}
+body:not(.enhanced):has([name="case"][value="1"]:checked):has([name="state1"][value="2"]:checked) .result:not(:nth-child(3)), body:not(.enhanced):has([name="case"][value="1"]:checked):has([name="state1"][value="2"]:checked) blockquote:not(:nth-child(7)){display:none}
+body:not(.enhanced):has([name="case"][value="1"]:checked):has([name="state1"][value="3"]:checked) .result:not(:nth-child(4)), body:not(.enhanced):has([name="case"][value="1"]:checked):has([name="state1"][value="3"]:checked) blockquote:not(:nth-child(8)){display:none}
+body:not(.enhanced):has([name="case"][value="2"]:checked) article:not(:nth-child(3)){display:none}
+body:not(.enhanced):has([name="case"][value="2"]:checked):has([name="state2"][value="0"]:checked) .result:not(:nth-child(1)), body:not(.enhanced):has([name="case"][value="2"]:checked):has([name="state2"][value="0"]:checked) blockquote:not(:nth-child(9)){display:none}
+body:not(.enhanced):has([name="case"][value="2"]:checked):has([name="state2"][value="1"]:checked) .result:not(:nth-child(2)), body:not(.enhanced):has([name="case"][value="2"]:checked):has([name="state2"][value="1"]:checked) blockquote:not(:nth-child(10)){display:none}
+body:not(.enhanced):has([name="case"][value="2"]:checked):has([name="state2"][value="2"]:checked) .result:not(:nth-child(3)), body:not(.enhanced):has([name="case"][value="2"]:checked):has([name="state2"][value="2"]:checked) blockquote:not(:nth-child(11)){display:none}
+body:not(.enhanced):has([name="case"][value="2"]:checked):has([name="state2"][value="3"]:checked) .result:not(:nth-child(4)), body:not(.enhanced):has([name="case"][value="2"]:checked):has([name="state2"][value="3"]:checked) blockquote:not(:nth-child(12)){display:none}
+}
+#copy,#copy:hover{padding:6px 0;margin:3px 0 0;text-align:left;color:#1854b8;font-size:14px;min-height:44px;max-width:160px;background:none;text-decoration:underline;text-underline-offset:4px}
+#status{margin:0 0 11px;color:#4a607c}
+#ig{display:block;border-radius:13px;min-height:50px;line-height:1.5;padding:14px 6px;text-align:center;background:#1b58c7;color:white;font-weight:700;font-size:16px}
+#ig:hover{background:#1643a1}
+.hint{font-size:13px;line-height:1.6;color:#445977;margin-top:7px}
+.email{padding:12px 14px 13px;background:#f2f6fc;margin-top:14px;border-radius:12px;color:#264469;font-size:14px}
+#mail{display:flex;align-items:center;min-height:44px;color:#124caa;font-weight:650;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.email .hint{margin-top:0}
+.privacy{margin-top:13px;font-size:13.5px;color:#3b5273}
+@media(max-width:350px){#ig{font-size:15px}.email{padding-inline:10px}}
+</style></head><body><header><svg class="mesh" aria-hidden="true" viewBox="0 0 350 320" fill="none" stroke="#649fff" stroke-width="2"><rect width="195" height="164" x="12" y="23" rx="38"/><rect width="195" height="164" x="64" y="76" rx="38"/><rect width="195" height="164" x="116" y="129" rx="38"/><rect width="44" height="44" x="185" y="83" rx="13" fill="#4690ff" stroke="none"/><circle cx="259" cy="162" r="7" fill="#7aded5" stroke="none"/></svg><div class="wrap"><nav><div class="brand"><i class="mark"></i><span>Hank Builds <b>AI</b></span></div><small>私人草稿 · 模擬資料</small></nav><div class="hero">
+<div class="over">企業 AI 導入與客製化開發</div>
+<h1>選一個卡住的步驟，<br><span>看看系統怎麼處理。</span></h1>
+<p>我是 Hank，做過預約系統、POS 和科技廠自動化。試著換個條件，看看結果怎麼變。需求和報價都用文字確認，不必安排通話。</p></div></div></header>
+<main class="wrap"><fieldset class="selector"><legend style="float:left;width:100%">01　哪一件事最常發生？</legend><div class="choices" style="clear:both"><label><input name="case" type="radio" value="0" checked><span>影片 02</span>預約補位</label><label><input name="case" type="radio" value="1" ><span>影片 03</span>餐飲對帳</label><label><input name="case" type="radio" value="2" ><span>影片 04</span>詢價客服</label></div></fieldset><div class="view"><div class="panel"><article style="--tone:#71e7ce"><div class="kicker">髮廊、美甲、教練工作室</div><h2>七點臨時取消，誰排得進去？</h2><p style="font-size:15px">19:00 到 20:00 空出一小時。店員可以通知這位候補客人嗎？</p>
+ <fieldset class="test"><legend>02　更換候補條件，看結果怎麼變</legend><div class="variants"><label><input name="state0" type="radio" value="0" checked>時間剛好</label><label><input name="state0" type="radio" value="1" >服務超時</label><label><input name="state0" type="radio" value="2" >來不及到</label><label><input name="state0" type="radio" value="3" >已被訂走</label></div></fieldset><div aria-live="polite" aria-atomic="true"><div class="result out"><div class="cap"><b>模擬結果　／　時間剛好</b><span>01　/　04</span></div><div class="pair">同意候補 · 19:00 可到</div><div class="pair">服務 50 分＋整理 10 分</div><h3>可先問一位</h3><p>合計 60 分，剛好排得進去。等對方答應再查一次空檔，確認成功就停止通知。</p></div><div class="result out"><div class="cap"><b>模擬結果　／　服務超時</b><span>02　/　04</span></div><div class="pair">同意候補 · 19:00 可到</div><div class="pair">服務 80 分＋整理 10 分</div><h3>超過 30 分鐘</h3><p>合計 90 分，會卡到下一位客人。跳過這位，按順序查下一位。</p></div><div class="result out"><div class="cap"><b>模擬結果　／　來不及到</b><span>03　/　04</span></div><div class="pair">同意候補 · 19:15 可到</div><div class="pair">服務 50 分＋整理 10 分</div><h3>只剩 45 分鐘</h3><p>19:15 開始做完要到 20:15。這個空檔不合適，暫不發邀請。</p></div><div class="result out"><div class="cap"><b>模擬結果　／　已被訂走</b><span>04　/　04</span></div><div class="pair">客人已答應 · 重新查詢</div><div class="pair">同時有人完成線上預約</div><h3>停止補位</h3><p>這次不能再鎖位。保留已成立的預約，由店員說明時段已滿。</p></div></div><div class="spec"><b>第一版可交付</b><p>候補清單、邀請草稿、補位紀錄</p></div><div class="spec"><b>怎麼驗收</b><p>同一時段只能確認一筆預約。補上、到店和實收分開記錄。</p></div></article><article style="--tone:#ffcf80"><div class="kicker">餐飲店、多平台營運團隊</div><h2>兩張表都寫退款，要扣幾次？</h2><p style="font-size:15px">同平台、同店、同幣別。看看退款編號、金額或狀態一變，結果差在哪裡。</p>
+ <fieldset class="test"><legend>02　更換第二列資料，看結果怎麼變</legend><div class="variants"><label><input name="state1" type="radio" value="0" checked>同一筆</label><label><input name="state1" type="radio" value="1" >不同筆</label><label><input name="state1" type="radio" value="2" >金額衝突</label><label><input name="state1" type="radio" value="3" >狀態未明</label></div></fieldset><div aria-live="polite" aria-atomic="true"><div class="result out"><div class="cap"><b>模擬結果　／　同一筆</b><span>01　/　04</span></div><div class="pair">訂單表　RF-027 · 120 元 · 完成</div><div class="pair">撥款表　RF-027 · 120 元 · 完成</div><h3>合計 120 元</h3><p>同一筆完成的退款出現在兩張表，只算一次，兩列都保留。</p></div><div class="result out"><div class="cap"><b>模擬結果　／　不同筆</b><span>02　/　04</span></div><div class="pair">訂單表　RF-027 · 120 元 · 完成</div><div class="pair">撥款表　RF-028 · 120 元 · 完成</div><h3>合計 240 元</h3><p>編號不同且兩筆都已完成。金額一樣，仍要各計一次。</p></div><div class="result out"><div class="cap"><b>模擬結果　／　金額衝突</b><span>03　/　04</span></div><div class="pair">訂單表　RF-027 · 120 元 · 完成</div><div class="pair">撥款表　RF-027 · 100 元 · 完成</div><h3>先不入帳</h3><p>同編號卻差 20 元。先確認兩張表的計算方式，由人核對後再決定入帳金額。</p></div><div class="result out"><div class="cap"><b>模擬結果　／　狀態未明</b><span>04　/　04</span></div><div class="pair">訂單表　RF-027 · 120 元 · 完成</div><div class="pair">撥款表　RF-027 · 120 元 · 待確認</div><h3>列入待查</h3><p>兩張表狀態不同，先等平台確認。未確認的金額不能當成零，也不重複扣。</p></div></div><div class="spec"><b>第一版可交付</b><p>欄位對照、比對規則、待查明細</p></div><div class="spec"><b>怎麼驗收</b><p>重匯同一檔案總額不變。金額衝突先列待查，AI 只負責解釋。</p></div></article><article style="--tone:#96d7ff"><div class="kicker">到府服務、業務與客服團隊</div><h2>只問「多少錢」，該怎麼回？</h2><p style="font-size:15px">到府清潔報價前要知道地區、坪數和清潔項目。試試哪些情況需要人工處理。</p>
+ <fieldset class="test"><legend>02　更換詢價內容，看結果怎麼變</legend><div class="variants"><label><input name="state2" type="radio" value="0" checked>少一項</label><label><input name="state2" type="radio" value="1" >填錯數字</label><label><input name="state2" type="radio" value="2" >特殊需求</label><label><input name="state2" type="radio" value="3" >資料齊全</label></div></fieldset><div aria-live="polite" aria-atomic="true"><div class="result out"><div class="cap"><b>模擬結果　／　少一項</b><span>01　/　04</span></div><div class="pair">新店區 · 25 坪</div><div class="pair">未說明清潔項目</div><h3>只補問一項</h3><p>草稿「您需要日常清潔，還是搬家後清潔？」先讓店員看過，不直接送出。</p></div><div class="result out"><div class="cap"><b>模擬結果　／　填錯數字</b><span>02　/　04</span></div><div class="pair">新店區 · 負 25 坪</div><div class="pair">日常清潔</div><h3>先確認坪數</h3><p>草稿「想跟您確認一下，實際需要清潔的坪數是多少呢？」不自行改成 25 坪。</p></div><div class="result out"><div class="cap"><b>模擬結果　／　特殊需求</b><span>03　/　04</span></div><div class="pair">新店區 · 25 坪</div><div class="pair">高樓外牆清洗</div><h3>轉給負責人</h3><p>超出一般到府清潔範圍。保留需求摘要，由負責人評估能否承接。</p></div><div class="result out"><div class="cap"><b>模擬結果　／　資料齊全</b><span>04　/　04</span></div><div class="pair">新店區 · 25 坪</div><div class="pair">日常清潔</div><h3>交給店員核價</h3><p>三項條件都齊了，整理成摘要即可。資料齊全不代表已核准報價。</p></div></div><div class="spec"><b>第一版可交付</b><p>必要欄位表、追問草稿、例外清單</p></div><div class="spec"><b>怎麼驗收</b><p>漏填就補問，數字不合理就更正。特殊需求轉交負責人，不能自行報價。</p></div></article></div><div class="panel"><div class="hd">03　整理成一則文字詢問</div><h2>把你的流程說清楚</h2><p>以下是模擬範例。只想看示範，不用留資料。想詢問時，請改成自己的工具、卡住的步驟和需要誰確認。</p><div id="notes"><blockquote>【候補】我們是髮廊，用 LINE 和行事曆排班。臨時有人取消，找人補位前得手算整理時間，希望依序列出可補位的人，店員確認後才鎖位。想先用文字確認第一版範圍和驗收方式。</blockquote><blockquote>【候補】我們是髮廊，用 LINE 和行事曆排班。常找得到人，但服務會卡到下一個時段，希望依序列出可補位的人，店員確認後才鎖位。想先用文字確認第一版範圍和驗收方式。</blockquote><blockquote>【候補】我們是髮廊，用 LINE 和行事曆排班。候補的人常來不及到店，希望依序列出可補位的人，店員確認後才鎖位。想先用文字確認第一版範圍和驗收方式。</blockquote><blockquote>【候補】我們是髮廊，用 LINE 和行事曆排班。網路和現場同時接單，怕同一時段被訂兩次，希望依序列出可補位的人，店員確認後才鎖位。想先用文字確認第一版範圍和驗收方式。</blockquote><blockquote>【退款】我們是餐飲店，用試算表對訂單表和撥款表。同一筆退款有時在兩張表各出現一次，希望按規則列出重複與衝突項目，保留原始列，由店員確認異常。想先用文字確認第一版範圍和驗收方式。</blockquote><blockquote>【退款】我們是餐飲店，用試算表對訂單表和撥款表。兩筆退款金額一樣，怕不小心少算，希望按規則列出重複與衝突項目，保留原始列，由店員確認異常。想先用文字確認第一版範圍和驗收方式。</blockquote><blockquote>【退款】我們是餐飲店，用試算表對訂單表和撥款表。同編號的退款在兩張表金額卻不同，希望按規則列出重複與衝突項目，保留原始列，由店員確認異常。想先用文字確認第一版範圍和驗收方式。</blockquote><blockquote>【退款】我們是餐飲店，用試算表對訂單表和撥款表。退款的狀態不同，不確定什麼時候該入帳，希望按規則列出重複與衝突項目，保留原始列，由店員確認異常。想先用文字確認第一版範圍和驗收方式。</blockquote><blockquote>【導入】我們是到府清潔團隊，用 LINE 接詢價。每次詢價都得追問清潔項目，希望讓 AI 列出缺項、擬追問，由人決定價格和送出內容。想先用文字確認第一版範圍和驗收方式。</blockquote><blockquote>【導入】我們是到府清潔團隊，用 LINE 接詢價。客人偶爾填錯坪數，怕直接帶入錯誤的報價，希望讓 AI 列出缺項、擬追問，由人決定價格和送出內容。想先用文字確認第一版範圍和驗收方式。</blockquote><blockquote>【導入】我們是到府清潔團隊，用 LINE 接詢價。一般服務和特殊詢價混在一起，很容易回錯，希望讓 AI 列出缺項、擬追問，由人決定價格和送出內容。想先用文字確認第一版範圍和驗收方式。</blockquote><blockquote>【導入】我們是到府清潔團隊，用 LINE 接詢價。資料齊了之後還是要整理給店員核價，希望讓 AI 列出缺項、擬追問，由人決定價格和送出內容。想先用文字確認第一版範圍和驗收方式。</blockquote></div><button id="copy" type="button">複製範例文字</button><div id="status" role="status">可長按選取。複製或開啟連結都不會直接送出。</div>
+<a href="https://www.instagram.com/hankbuildsai/" id="ig" rel="noreferrer noopener" target="_blank" referrerpolicy="no-referrer">到 IG 私訊 @hankbuildsai　↗</a>
+<div class="hint">開啟 Hank 的 IG 個人頁後，點「發送訊息」，貼上並修改範例。送出後，Hank 會看到你的帳號和訊息。</div>
+<div class="email"><b>沒有 IG？也可以用電子郵件</b>
+<a id="mail" href="mailto:hankbuildsai@gmail.com?subject=%E4%BC%81%E6%A5%AD%E6%B5%81%E7%A8%8B%E8%A9%A2%E5%95%8F">hankbuildsai@gmail.com</a>
+<div class="hint">點信箱開啟寫信視窗，只預填收件人和主旨。若無法開啟，請複製地址到慣用信箱。寄出後，Hank 會看到寄件地址、顯示名稱及信件內容，請先檢查自動簽名。</div></div>
+<div class="privacy">只需描述流程，方便 Hank 回覆需求。不必另外留姓名或電話。請勿附上顧客資料、帳密、帳單或對話截圖。</div>
+<div class="sep"><h3>接下來都用文字確認</h3><ol>
+<li><div><b>釐清一件事。</b>有條件不明確時，Hank 會先問一個影響結果的問題，用假例子回答即可。</div></li>
+<li><div><b>看一份範圍草案。</b>寫明第一版做什麼、哪些決定留給人、如何測試。你可以回覆「範圍正確」或指出要改的地方。</div></li>
+<li><div><b>再決定是否委託。</b>需求確認後另提供書面報價和時程。確認範圍不會成立訂單，也不會扣款。</div></li>
+</ol></div><p class="warning">範例為模擬資料，沒有接入店家系統。IG 和郵件服務會依各自的隱私設定處理資料。</p></div></div></main>
+<footer class="wrap">Hank Builds AI　／　切換示範不會傳送資料。只有點選聯絡連結才會開啟外部服務。</footer>
+<script>
+const all=s=>Array.from(document.querySelectorAll(s))
+const panels=all("article"), quotes=all("blockquote"), msg=document.getElementById("status")
+let current
+function show(){
+ const i=Number(document.querySelector('[name="case"]:checked').value)
+ panels.forEach((p,k)=>p.hidden=k!==i)
+ const j=Number(panels[i].querySelector('input:checked').value)
+ all('.result').forEach((p,k)=>p.hidden=k!==4*i+j)
+ quotes.forEach((p,k)=>p.hidden=k!==4*i+j)
+ current=quotes[4*i+j]
+ document.getElementById("mail").href="mailto:hankbuildsai@gmail.com?subject="+encodeURIComponent("企業流程詢問｜"+["候補","退款","導入"][i])
+ msg.textContent="可長按選取。複製或開啟連結都不會直接送出。"
+ if(getSelection())getSelection().removeAllRanges()
+}
+function openDemo(){
+ const index=["#02","#03","#04"].indexOf(location.hash)
+ if(index>=0) all('[name="case"]')[index].checked=true
+ show()
+}
+document.addEventListener('change',show)
+window.addEventListener('hashchange',openDemo)
+openDemo()
+document.getElementById("copy").addEventListener("click",async function(){
+ const target=current
+ try{
+  await navigator.clipboard.writeText(target.textContent)
+  if(current===target)msg.textContent="已複製，尚未傳送。請在私訊或信件中改寫後再送出。"
+ }catch{
+  if(current!==target)return
+  const range=document.createRange(),sel=getSelection()
+  range.selectNodeContents(target);sel.removeAllRanges();sel.addRange(range)
+  msg.textContent="請長按已選取的文字，點「複製」。尚未傳送。"
+ }
+})
+document.body.classList.add("enhanced")
+</script></body></html>
